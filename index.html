@@ -21,7 +21,8 @@
     @media(max-width:820px){.hero{grid-template-columns:1fr .8fr;gap:22px;min-height:500px}.hero-art{height:390px}.about,.skills{grid-template-columns:1fr;gap:30px}.contact-inner{align-items:start;flex-direction:column}.contact-links{margin-top:4px}}
     @media(max-width:620px){.wrap{width:min(100% - 32px,500px)}.topbar{height:66px}.nav{gap:14px}.nav a{font-size:11px}.nav a:nth-child(2){display:none}.nav .nav-cta{padding:9px 12px}.hero{display:flex;flex-direction:column-reverse;align-items:stretch;gap:24px;padding:30px 0 46px}.hero-art{justify-self:center;align-self:center;width:min(82%,340px);height:330px}.photo-frame{inset:6px 12px 13px}.orbit{width:58px;height:58px;font-size:22px;right:-4px}.hero-star{top:55px}.hero-note{right:-8px;bottom:45px}.hero-copy{font-size:14px}.hero-actions .btn{flex:1}.marquee-inner{justify-content:flex-start;overflow:auto;scrollbar-width:none}.marquee-inner span:nth-of-type(n+5){display:none}.about,.skills{padding:68px 0}.about-text{font-size:14px}.projects{padding:66px 0 70px}.section-heading{align-items:start}.section-heading h2{font-size:43px}.project-count{font-size:22px}.project-grid{grid-template-columns:1fr;gap:13px}.project-card.featured{grid-column:auto;display:flex;gap:20px;padding:20px;min-height:auto}.waterguard-visual{min-height:195px}.project-card{padding:20px;min-height:280px}.featured h3{font-size:27px}.simple-visual{height:72px}.skill-groups{grid-template-columns:1fr}.contact{padding:60px 0}.contact-links{gap:8px}.contact-link{padding:12px 14px}.footer{font-size:9px}.footer span:last-child{text-align:right}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
-  </style>
+  @view-transition{navigation:auto}.project-card[hidden]{display:none!important}.project-search{display:flex;align-items:center;gap:14px;font-weight:650;font-size:.85rem;margin:0 0 16px}.project-search input{font:inherit;padding:11px 16px;width:min(290px,60%);border:1px solid #b4b5ad;border-radius:24px;background:#fffefa;color:#17191c}.project-card.transit-card{grid-column:1/-1;background:#113b40;color:#fff;border-color:#113b40;padding:clamp(22px,4vw,42px);min-height:0}.transit-card h3{font-size:clamp(32px,5vw,60px);line-height:1.05}.transit-card h3 a{text-decoration:none;color:#fff}.transit-card .project-kicker,.transit-card .repo-link{color:#e6f692}.transit-card .project-desc{color:#e0efe9;max-width:68ch}.transit-card .project-bottom{justify-content:flex-start;gap:22px;flex-wrap:wrap}.field-route{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.field-route span{padding:4px 12px;border:1px solid #8ab3a9;border-radius:20px;font-size:.85rem}.field-route i{color:#dcec96}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #97701c;outline-offset:3px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}::view-transition-group(*){animation:none}}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +38,7 @@
       <div>
         <div class="eyebrow">Portfolio · 2026</div>
         <h1>Sanjana<span class="h1-last">K M.</span></h1>
-        <p class="hero-copy"><strong>Computer science student &amp; curious builder.</strong> I turn ideas into working software—from secure systems and data projects to robotics and thoughtful web experiences.</p>
+        <p class="hero-copy"><strong>Information Technology student at MIT Manipal.</strong> I build software for the moments things go wrong: a station loses connectivity, two inspections disagree, or a control command needs a second check.</p>
         <div class="hero-actions">
           <a class="btn btn-dark" href="#projects">Explore my work <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn btn-line" href="https://www.linkedin.com/in/sanjanakm31/" target="_blank" rel="noopener noreferrer">Say hello <span aria-hidden="true">↗</span></a>
@@ -58,16 +59,16 @@
     </section>
     <section class="projects" id="projects">
       <div class="wrap">
-        <div class="section-heading"><div><p class="section-kicker">Selected work</p><h2>Things I’ve built.</h2><p>A mix of coursework, experiments, and practical builds.</p></div><div class="project-count">08 projects</div></div>
-        <div class="filters" role="group" aria-label="Filter projects">
+        <div class="section-heading"><div><p class="section-kicker">Selected work</p><h2>Things I’ve built.</h2><p>Explore by discipline or search for a project or technology.</p></div><div class="project-count" aria-live="polite">9 projects</div></div>
+        <label class="project-search">Search projects <input type="search" id="work-search" placeholder="e.g. PostgreSQL, robotics" /></label><div class="filters" role="group" aria-label="Filter projects">
           <button class="filter" type="button" data-filter="all" aria-pressed="true">All work</button><button class="filter" type="button" data-filter="security" aria-pressed="false">Security</button><button class="filter" type="button" data-filter="data" aria-pressed="false">AI &amp; data</button><button class="filter" type="button" data-filter="web" aria-pressed="false">Web</button><button class="filter" type="button" data-filter="robotics" aria-pressed="false">Robotics</button>
         </div>
-        <div class="project-grid">
+        <p id="empty-work" hidden>No projects match this search.</p><div class="project-grid">
           <article class="project-card featured" data-category="security">
             <div class="feature-copy"><div class="project-kicker">Featured · Cybersecurity / OT</div><h3>WaterGuard — local OT IDS/IPS simulation</h3><p class="project-desc">A controlled lab prototype that checks commands before they reach a simulated water-control device. It combines source and freshness checks, HMAC-SHA256 authentication, register and safety rules, and tamper-evident encrypted decision records.</p><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Modbus TCP</span><span class="chip">HMAC-SHA256</span><span class="chip">AES-256-GCM</span></div><div class="lab-note">Classroom/lab simulation — not for real infrastructure.</div><div class="project-bottom"><a class="repo-link" href="https://github.com/sanjanakm31/WaterGuard" target="_blank" rel="noopener noreferrer">View repository <span class="arrow" aria-hidden="true">↗</span></a><span class="project-symbol" aria-hidden="true">W</span></div></div>
             <div class="waterguard-visual" aria-label="Diagram showing an HMI sending commands through a gateway to a simulated controller"><div class="diagram-label">Command path · validated at the gateway</div><div class="pipe"><div class="node"><span class="node-mark">⌘</span>HMI</div><span class="pipe-line"></span><div class="node"><span class="node-mark">◈</span>Gateway</div><span class="pipe-line"></span><div class="node"><span class="node-mark">▣</span>Controller</div></div><div class="diagram-foot">check → allow or block → record evidence</div></div>
           </article>
-          <article class="project-card transit-card" data-category="web"><div class="project-kicker">Full-stack · Offline systems · Dec 2026</div><h3><a href="projects/fieldledger-transit.html">FieldLedger Transit</a></h3><p class="project-desc">Two technicians inspect the same escalator offline. Their reports sync independently, and a supervisor resolves conflicting findings with both observations in view.</p><p class="project-desc">ASP.NET Core · PostgreSQL · IndexedDB · Playwright</p><div class="project-bottom"><a class="repo-link" href="projects/fieldledger-transit.html">Read case study →</a><a class="repo-link" href="https://fieldledger-transit.onrender.com/">Live demo ↗</a></div></article>
+          <article class="project-card transit-card" data-category="web"><div class="project-kicker">Full-stack · Offline systems · Dec 2026</div><h3><a href="projects/fieldledger-transit.html">FieldLedger Transit</a></h3><p class="project-desc">Two technicians inspect the same escalator offline. Their reports sync independently, and a supervisor resolves conflicting findings with both observations in view.</p><div class="field-route" aria-label="Inspection workflow"><span>Offline report</span><i>→</i><span>Sync</span><i>→</i><span>Review</span></div><p class="project-desc">ASP.NET Core · PostgreSQL · IndexedDB · Playwright</p><div class="project-bottom"><a class="repo-link" href="projects/fieldledger-transit.html">Read case study →</a><a class="repo-link" href="projects/fieldledger-transit.html#walkthrough">Try interactive demo →</a></div></article>
           <article class="project-card" data-category="data"><div class="project-kicker">AI · Job matching · Nov 2026</div><div class="simple-visual visual-rolelens" aria-hidden="true"><div class="rolelens-doc"><i></i><i></i><i></i></div><span class="rolelens-match">↔</span><div class="rolelens-doc"><i></i><i></i><i></i></div></div><h3>RoleLens</h3><p class="project-desc">A local resume-to-job matching API that indexes jobs in SQLite and ranks them with TF-IDF and latent semantic vectors. It quotes resume evidence for matched requirements, flags unsupported ones, and has automated tests for ranking and evidence behavior.</p><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLite</span><span class="chip">scikit-learn</span></div><div class="project-bottom"><span class="project-symbol" aria-hidden="true">R</span></div></article>
           <article class="project-card" data-category="security"><div class="project-kicker">Endpoint security</div><div class="simple-visual visual-edr"><div class="pulse"></div><div class="shield">⌑</div></div><h3>Hey-I-Protect EDR</h3><p class="project-desc">A Windows endpoint detection and monitoring project exploring ETW/WMI telemetry, security hardening, and a Python scanning component.</p><div class="chips"><span class="chip">C# / .NET 9</span><span class="chip">Windows</span><span class="chip">ETW · WMI</span><span class="chip">Python</span></div><div class="project-bottom"><a class="repo-link" href="https://github.com/sanjanakm31/EDR" target="_blank" rel="noopener noreferrer">View repository <span class="arrow" aria-hidden="true">↗</span></a><span class="project-symbol" aria-hidden="true">E</span></div></article>
           <article class="project-card" data-category="robotics"><div class="project-kicker">Robotics</div><div class="simple-visual visual-robot"><div class="map-line"></div></div><h3>Multi-Map Navigation</h3><p class="project-desc">A ROS navigation project that lets a robot move between multiple maps through “wormholes,” with tools to view status and send navigation goals.</p><div class="chips"><span class="chip">ROS</span><span class="chip">Python</span><span class="chip">Robot navigation</span></div><div class="project-bottom"><a class="repo-link" href="https://github.com/sanjanakm31/multi_map_navigation" target="_blank" rel="noopener noreferrer">View repository <span class="arrow" aria-hidden="true">↗</span></a><span class="project-symbol" aria-hidden="true">↗</span></div></article>
@@ -88,11 +89,24 @@
   <script>
     const filterButtons=document.querySelectorAll('.filter');
     const cards=document.querySelectorAll('.project-card');
+    let activeFilter='all';
+    const search=document.querySelector('#work-search');
+    function updateWork(){
+      const query=search.value.trim().toLowerCase();
+      let visible=0;
+      for(const card of cards){
+        card.hidden=(activeFilter!=='all' && card.dataset.category!==activeFilter) || !card.textContent.toLowerCase().includes(query);
+        if(!card.hidden)visible++;
+      }
+      document.querySelector('.project-count').textContent=visible+' project'+(visible===1?'':'s');
+      document.querySelector('#empty-work').hidden=visible!==0;
+    }
     filterButtons.forEach(button=>button.addEventListener('click',()=>{
-      const filter=button.dataset.filter;
+      activeFilter=button.dataset.filter;
       filterButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-      cards.forEach(card=>card.hidden=filter!=='all'&&card.dataset.category!==filter);
+      updateWork();
     }));
+    search.addEventListener('input',updateWork);updateWork();
     document.getElementById('year').textContent=new Date().getFullYear();
   </script>
 </body>
