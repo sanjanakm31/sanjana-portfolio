@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Launch FieldLedger Transit</title>
+<style>body{background:#122e34;color:#f5f4eb;font:18px/1.55 system-ui;margin:0;display:grid;min-height:100vh;place-items:center}main{width:min(86vw,38rem)}h1{font-size:clamp(2.4rem,8vw,4rem);line-height:1}a,button{display:inline-block;background:#daeaad;color:#112e30;border:0;border-radius:.4rem;padding:.6rem 1rem;font:inherit;margin:.3rem .4rem .3rem 0}small{color:#daeaad}</style>
+<main><small>FIELD OPERATIONS / BENGALURU DEMO</small><h1>FieldLedger Transit</h1><p role="status" id="status">Checking station availability…</p><a href="https://fieldledger-transit.onrender.com/">Open live app</a><a href="https://sanjanakm31.github.io/sanjana-portfolio/projects/fieldledger-transit.html#walkthrough">Explore walkthrough</a><button id="retry" hidden>Try again</button></main>
+<script>
+const app='https://fieldledger-transit.onrender.com/', statusText=document.querySelector('#status'), retry=document.querySelector('#retry');
+async function wake(){
+ retry.hidden=true; statusText.textContent='Waking up the inspection desk…';
+ const until=Date.now()+80000;
+ while(Date.now()<until){
+  const stop=new AbortController(), timer=setTimeout(()=>stop.abort(),5000);
+  try{
+   const r=await fetch(app+'ready',{signal:stop.signal,cache:'no-store'});
+   if(r.status===404){statusText.textContent='Open the hosted station below, or explore the walkthrough.';return;}
+   if(r.ok && (await r.json()).ready){statusText.textContent='Station ready. Opening the desk…';location.replace(app);return;}
+  }catch{statusText.textContent='You can open the station directly while the readiness check runs.';}finally{clearTimeout(timer)}
+  await new Promise(done=>setTimeout(done,2500));
+ }
+ statusText.textContent='The live desk is taking longer than usual. Try the walkthrough while it starts.';retry.hidden=false;
+}
+retry.onclick=wake;wake();
+</script></html>
