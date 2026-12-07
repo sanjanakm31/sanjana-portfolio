@@ -1,1 +1,48 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PolicyGate · Sanjana K M</title><style>*{box-sizing:border-box}body{max-width:900px;margin:auto;padding:clamp(22px,6vw,70px);background:#f5f2ed;color:#183337;font:17px/1.65 system-ui,sans-serif}h1{font:clamp(52px,9vw,88px)/1 Georgia,serif;margin:40px 0 12px}h2{margin-top:40px}a{color:#17594c}section{background:#fffefa;padding:20px 24px;margin:14px 0;border-left:4px solid #296a60}section:first-of-type{border-color:#ac532b}section h2{margin:0}small{color:#51645d}</style><nav><a href="../../index.html#projects">← Engineering projects</a></nav><main><h1>PolicyGate</h1><p>A release gate for versioned policy search. It compares two retrieval configurations on identical questions and flags changes that introduce critical errors.</p><section><h2>Blocked release · 15/18</h2><p>The baseline passed 12 cases. Query expansion improved the overall score, but selecting only the latest policy broke three historical answers. Open PG-006 to compare the refund payout passages.</p><a href="blocked.html">Inspect the blocked run →</a></section><section><h2>Corrected release · 18/18</h2><p>Keeping query expansion and selecting the edition in effect on the purchase date resolved all three critical regressions.</p><a href="corrected.html">Inspect the corrected run →</a></section><h2>How the gate works</h2><p>Python ranks passages with TF-IDF. An extractive reader returns a fact and citation, requests clarification, or abstains. The evaluator checks the answer and citation against labelled evidence. A newly broken critical case or an incomplete run returns a failing exit code in GitHub Actions.</p><p><small>Both reports are recorded runs on the same 18-case synthetic evaluation split. Expand a case to inspect the expected answer, ranked passages, and outcome. The local application also supports fresh queries.</small></p></main></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A release gate that tests whether policy search returns the right answer from the edition in effect on the purchase date.">
+  <title>PolicyGate · Sanjana K M</title>
+  <link rel="stylesheet" href="../overview.css">
+</head>
+<body>
+  <nav class="wrap" aria-label="Portfolio"><a href="../../index.html#projects">← All projects</a></nav>
+  <main class="wrap">
+    <header class="project-hero">
+      <p class="kicker">Search and LLM evaluation</p>
+      <h1>PolicyGate</h1>
+      <p>A release gate that tests whether policy search returns the right answer from the edition in effect on the purchase date.</p>
+      <div class="actions">
+        <a class="action primary" href="llm-review.html">Open LLM evaluation dashboard ↗</a>
+        <a class="action" href="llm-run.json">Download run JSON ↓</a>
+        <a class="action" href="blocked.html">Original blocked run ↗</a>
+        <a class="action" href="corrected.html">Corrected retrieval run ↗</a>
+      </div>
+    </header>
+    <div class="body-grid">
+      <div>
+        <section class="panel"><h2>Goal</h2><p>Catch critical answer regressions before putting a new search configuration or reader in front of customers.</p></section>
+        <section class="panel">
+          <h2>How it works</h2>
+          <ol>
+            <li><strong>Retrieve by date</strong><br>Select the eligible policy edition and rank the passages with TF-IDF. Both readers receive the same evidence in the LLM comparison.</li>
+            <li><strong>Check generated evidence</strong><br>The LLM returns a structured fact, passage ID and exact quote. PolicyGate checks all three against the retrieved text and purchase date.</li>
+            <li><strong>Make a release decision</strong><br>The evaluator scores action, fact and citation. Critical regressions and incomplete runs block release. The dashboard replays recorded evidence.</li>
+          </ol>
+        </section>
+      </div>
+      <aside aria-label="Technologies and results">
+        <section class="panel">
+          <h2>Technologies</h2>
+          <ul class="stack"><li>Python</li><li>RAG</li><li>TF-IDF</li><li>Ollama</li><li>Qwen2.5 1.5B</li><li>SQLite</li><li>GitHub Actions</li></ul>
+        </section>
+        <section class="panel"><h2>Result</h2><p>On eight authored challenge cases, Qwen2.5 passed 7/8 and the extractive reader passed 6/8. The gate blocked the candidate after it produced a citation outside the retrieved evidence on PG-X05. The public dashboard is a recorded local run.</p></section>
+      </aside>
+    </div>
+    <section class="panel roadmap detail"><p class="kicker">Planned extension</p><h2>Agentic policy review</h2><p>A proposed reviewer would choose a read-only tool to fetch a policy edition, compare passages or request a missing purchase date. It would record each tool call and stop or escalate after a bounded number of steps. Evaluation would check tool choice, date handling and whether it stopped with sufficient evidence.</p></section>
+    
+  </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simulated industrial gateway checks commands before forwarding them to a controller.">
+  <title>WaterGuard · Sanjana K M</title>
+  <link rel="stylesheet" href="../overview.css">
+</head>
+<body>
+  <nav class="wrap" aria-label="Portfolio"><a href="../../index.html#projects">← All projects</a></nav>
+  <main class="wrap">
+    <header class="project-hero">
+      <p class="kicker">Security</p>
+      <h1>WaterGuard</h1>
+      <p>A simulated industrial gateway checks commands before forwarding them to a controller.</p>
+      <div class="actions">
+        <a class="action primary" href="https://github.com/sanjanakm31/WaterGuard">View source ↗</a>
+      </div>
+    </header>
+    <div class="body-grid">
+      <div>
+        <section class="panel"><h2>Goal</h2><p>Verify an industrial control command before it reaches the simulated PLC and keep a record of the decision.</p></section>
+        <section class="panel">
+          <h2>How it works</h2>
+          <ol>
+            <li><strong>Incoming command</strong><br>A simulated HMI sends a Modbus TCP request to the gateway.</li>
+            <li><strong>Validation</strong><br>The gateway checks authenticity, freshness and allowed register limits.</li>
+            <li><strong>Decision record</strong><br>Allowed and blocked commands produce encrypted evidence for inspection.</li>
+          </ol>
+        </section>
+      </div>
+      <aside aria-label="Technologies and results">
+        <section class="panel">
+          <h2>Technologies</h2>
+          <ul class="stack"><li>Python</li><li>FastAPI</li><li>Modbus TCP</li><li>HMAC-SHA256</li><li>AES-GCM</li></ul>
+        </section>
+        <section class="panel"><h2>What to inspect</h2><p>Follow a command through message authentication, freshness and register-limit checks, then inspect how the gateway records its decision.</p></section>
+      </aside>
+    </div>
+    
+    
+  </main>
+</body>
+</html>

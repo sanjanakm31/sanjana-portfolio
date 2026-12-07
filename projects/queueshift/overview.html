@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A scheduling benchmark that shows what chat requests gain when they move ahead of batch jobs in a constrained queue.">
+  <title>QueueShift · Sanjana K M</title>
+  <link rel="stylesheet" href="../overview.css">
+</head>
+<body>
+  <nav class="wrap" aria-label="Portfolio"><a href="../../index.html#projects">← All projects</a></nav>
+  <main class="wrap">
+    <header class="project-hero">
+      <p class="kicker">Performance engineering</p>
+      <h1>QueueShift</h1>
+      <p>A scheduling benchmark that shows what chat requests gain when they move ahead of batch jobs in a constrained queue.</p>
+      <div class="actions">
+        <a class="action primary" href="index.html">Open benchmark dashboard ↗</a>
+        <a class="action" href="https://github.com/sanjanakm31/QueueShift">View source ↗</a>
+      </div>
+    </header>
+    <div class="body-grid">
+      <div>
+        <section class="panel"><h2>Goal</h2><p>Compare response time and batch completion under controlled load before choosing a scheduling policy.</p></section>
+        <section class="panel">
+          <h2>How it works</h2>
+          <ol>
+            <li><strong>Replay one workload</strong><br>Use the same 42 simulated requests to compare FIFO, interactive priority and priority with aging.</li>
+            <li><strong>Inspect latency and wait</strong><br>Compare p95 time to first token, batch completion, and longest queue delay. The request timeline shows what waited and what ran.</li>
+          </ol>
+        </section>
+      </div>
+      <aside aria-label="Technologies and results">
+        <section class="panel">
+          <h2>Technologies</h2>
+          <ul class="stack"><li>Python</li><li>SQLite</li><li>Discrete-event simulation</li><li>GitHub Actions</li></ul>
+        </section>
+        <section class="panel"><h2>Result</h2><p>On the bundled workload, chat priority reduced p95 time to first token from 5.04 s to 1.48 s and delayed batch completion by 1.94 s. The dashboard reports simulation results.</p></section>
+      </aside>
+    </div>
+    
+    
+  </main>
+</body>
+</html>

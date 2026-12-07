@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A resume comparison workspace that shows which excerpts support the ranking of seven sample internships.">
+  <title>RoleLens · Sanjana K M</title>
+  <link rel="stylesheet" href="../overview.css">
+</head>
+<body>
+  <nav class="wrap" aria-label="Portfolio"><a href="../../index.html#projects">← All projects</a></nav>
+  <main class="wrap">
+    <header class="project-hero">
+      <p class="kicker">Information retrieval</p>
+      <h1>RoleLens</h1>
+      <p>A resume comparison workspace that shows which excerpts support the ranking of seven sample internships.</p>
+      <div class="actions">
+        <a class="action primary" href="index.html">Open resume dashboard ↗</a>
+        <a class="action" href="https://github.com/sanjanakm31/RoleLens">View source ↗</a>
+      </div>
+    </header>
+    <div class="body-grid">
+      <div>
+        <section class="panel"><h2>Goal</h2><p>Give a candidate clear, inspectable evidence for why their experience aligns with a role and which requirements need stronger support.</p></section>
+        <section class="panel">
+          <h2>How it works</h2>
+          <ol>
+            <li><strong>Index role requirements</strong><br>Use a catalog of sample roles with required and preferred skills.</li>
+            <li><strong>Score fit</strong><br>Combine skill coverage with lexical and latent semantic similarity.</li>
+            <li><strong>Show the evidence</strong><br>Quote the resume line supporting each matched requirement and mark gaps. The browser demo can export the comparison as JSON.</li>
+          </ol>
+        </section>
+      </div>
+      <aside aria-label="Technologies and results">
+        <section class="panel">
+          <h2>Technologies</h2>
+          <ul class="stack"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>scikit-learn</li><li>TF-IDF</li><li>Truncated SVD</li><li>GitHub Actions</li></ul>
+        </section>
+        <section class="panel"><h2>Result</h2><p>In the dashboard, replace the sample search experience with React, TypeScript and accessibility testing. The ranking changes, and the evidence panel shows the phrases behind the new result.</p></section>
+      </aside>
+    </div>
+    
+    
+  </main>
+</body>
+</html>
