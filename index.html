@@ -67,35 +67,34 @@
 .collection a:hover,.source:hover{text-decoration:underline}
 @media(max-width:700px){#projects .studio-grid,.collection ul{grid-template-columns:1fr}}
 </style><style>@media(min-width:901px){#projects .studio-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#projects .project-card:first-child{grid-column:span 2}#projects .project-card:last-child{grid-column:span 2}}</style><style>
-/* NIRANTARA featured project identity */
-#projects .nirantara-card{grid-column:1/-1!important;position:relative;overflow:hidden;background:linear-gradient(135deg,#102f32 0%,#17464a 58%,#1e5554 100%)!important;color:#f7f8ef!important;border:1px solid #2e6662!important;padding:clamp(24px,4vw,42px)!important;gap:17px!important}
+/* NIRANTARA identity — matched to the live app */
+#projects .nirantara-card{grid-column:1/-1!important;position:relative;overflow:hidden;background:linear-gradient(145deg,#102a3e 0%,#193b52 62%,#125d63 100%)!important;color:#fff!important;border:1px solid #24566b!important;padding:clamp(24px,4vw,42px)!important;gap:17px!important}
 #projects .nirantara-card:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff12;border-radius:50%;right:-120px;top:-210px;box-shadow:0 0 0 36px #ffffff08,0 0 0 72px #ffffff05;pointer-events:none}
 .nirantara-card .nirantara-card-top{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1}
-.nirantara-mark{width:54px;height:54px;display:grid;place-items:center;border:1px solid #ffffff38;border-radius:17px;color:#e6f28d;background:#ffffff0b}
-.nirantara-mark svg{width:38px;height:38px}
-.nirantara-status{font-size:9px;letter-spacing:.14em;font-weight:800;color:#e6f28d;border:1px solid #e6f28d55;border-radius:99px;padding:8px 11px}
-.nirantara-status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#b9df73;margin-right:7px;box-shadow:0 0 0 4px #b9df7322}
-#projects .nirantara-card .project-kicker{color:#d6e98d!important;margin:4px 0 0}
+.nirantara-mark{width:54px;height:54px;display:grid;place-items:center;border:0;border-radius:14px;background:transparent}
+.nirantara-mark svg{width:54px;height:54px;display:block}
+.nirantara-status{font-size:9px;letter-spacing:.14em;font-weight:800;color:#59d7c1;border:1px solid #59d7c155;border-radius:99px;padding:8px 11px}
+.nirantara-status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#59d7c1;margin-right:7px;box-shadow:0 0 0 4px #59d7c122}
+#projects .nirantara-card .project-kicker{color:#82dccc!important;margin:4px 0 0}
 #projects .nirantara-card h3{font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.075em}
 #projects .nirantara-card h3 a{color:#fff;text-decoration:none}
-#projects .nirantara-card p{color:#dce9df!important;max-width:68ch;line-height:1.7}
-#projects .nirantara-card .tools span{background:#ffffff0d;color:#eaf0e7;border:1px solid #ffffff25}
-.nirantara-preview{height:210px;border:1px solid #ffffff26;border-radius:17px;overflow:hidden;display:grid;grid-template-columns:56px 1fr;background:#e8eee4;position:relative;z-index:1}
-.preview-sidebar{background:#12383a;display:flex;flex-direction:column;align-items:center;gap:19px;padding:16px 8px;color:#e6f28d}
+#projects .nirantara-card p{color:#c1d4dd!important;max-width:68ch;line-height:1.7}
+#projects .nirantara-card .tools span{background:#ffffff0d;color:#eaf3f5;border:1px solid #ffffff25}
+.nirantara-preview{height:210px;border:1px solid #ffffff26;border-radius:17px;overflow:hidden;display:grid;grid-template-columns:56px 1fr;background:#f3f7f8;position:relative;z-index:1}
+.preview-sidebar{background:#112d43;display:flex;flex-direction:column;align-items:center;gap:19px;padding:16px 8px;color:#59d7c1}
 .preview-sidebar b{font-size:18px}.preview-sidebar span{width:18px;height:18px;border-radius:6px;background:#ffffff20}
-.preview-map{position:relative;overflow:hidden;background-color:#e8eee4;background-image:linear-gradient(30deg,transparent 47%,#cbd8cb 48%,#cbd8cb 50%,transparent 51%),linear-gradient(120deg,transparent 47%,#d3ded3 48%,#d3ded3 50%,transparent 51%);background-size:120px 95px,150px 110px}
-.map-road{position:absolute;height:12px;background:#fff;border:1px solid #d6dfd4;border-radius:99px;transform-origin:left center}
+.preview-map{position:relative;overflow:hidden;background-color:#f3f7f8;background-image:linear-gradient(30deg,transparent 47%,#dce6ea 48%,#dce6ea 50%,transparent 51%),linear-gradient(120deg,transparent 47%,#e7eff2 48%,#e7eff2 50%,transparent 51%);background-size:120px 95px,150px 110px}
+.map-road{position:absolute;height:12px;background:#fff;border:1px solid #dce6ea;border-radius:99px;transform-origin:left center}
 .road-a{width:120%;left:-5%;top:38%;transform:rotate(-13deg)}.road-b{width:100%;left:20%;top:78%;transform:rotate(-40deg)}.road-c{width:90%;left:36%;top:5%;transform:rotate(68deg)}
 .pin{position:absolute;width:13px;height:13px;border:3px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 8px #1d343455}
-.pin-one{background:#d16c51;left:25%;top:31%}.pin-two{background:#497f70;left:68%;top:53%}.pin-three{background:#d3a34f;left:82%;top:20%}
-.preview-ticket{position:absolute;left:15px;bottom:13px;background:#fffefa;border:1px solid #dce2d8;border-radius:10px;padding:10px 13px;box-shadow:0 8px 25px #243b3020;display:flex;flex-direction:column;gap:4px;min-width:190px;color:#243c38}
-.preview-ticket small{font-size:8px;letter-spacing:.12em;color:#688078;font-weight:800}.preview-ticket b{font-size:11px}.preview-ticket span{font-size:9px;color:#728078}
+.pin-one{background:#d94848;left:25%;top:31%}.pin-two{background:#26866d;left:68%;top:53%}.pin-three{background:#d6a52e;left:82%;top:20%}
+.preview-ticket{position:absolute;left:15px;bottom:13px;background:#fff;border:1px solid #dce6ea;border-radius:10px;padding:10px 13px;box-shadow:0 8px 25px #243b3020;display:flex;flex-direction:column;gap:4px;min-width:190px;color:#192f40}
+.preview-ticket small{font-size:8px;letter-spacing:.12em;color:#6b7d8c;font-weight:800}.preview-ticket b{font-size:11px}.preview-ticket span{font-size:9px;color:#6b7d8c}
 #projects .nirantara-card .links{position:relative;z-index:1;gap:10px}
-#projects .nirantara-card .links a{color:#f2f5e9;border:1px solid #ffffff45;border-radius:99px;padding:10px 15px;text-decoration:none}
-#projects .nirantara-card .links a.primary{background:#e6f28d;color:#193a37;border-color:#e6f28d}
-#projects .nirantara-card .links a:hover{transform:translateY(-2px);border-color:#e6f28d}
-@media(max-width:600px){.nirantara-preview{height:175px}.nirantara-status{font-size:8px;padding:7px 8px}.preview-ticket{min-width:155px}.preview-ticket b{font-size:10px}}
-</style>
+#projects .nirantara-card .links a{color:#f2f8f8;border:1px solid #ffffff45;border-radius:99px;padding:10px 15px;text-decoration:none}
+#projects .nirantara-card .links a.primary{background:#59d7c1;color:#112d43;border-color:#59d7c1}
+#projects .nirantara-card .links a:hover{transform:translateY(-2px);border-color:#59d7c1}
+@media(max-width:600px){.nirantara-preview{height:175px}.nirantara-status{font-size:8px;padding:7px 8px}.preview-ticket{min-width:155px}.preview-ticket b{font-size:10px}}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -129,7 +128,7 @@
     <section class="wrap" id="projects"><div class="row"><h2>Featured <em>projects.</em></h2></div><div class="studio-grid"><article class="project-card nirantara-card" data-category="Web">
   <div class="nirantara-card-top">
     <div class="nirantara-mark" aria-label="Nirantara logo">
-      <svg viewBox="0 0 64 64" role="img" aria-hidden="true"><path d="M12 47V17l20 25V17h20v30L32 22v25H12Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="12" r="5" fill="#dff28b"/></svg>
+      <svg viewBox="0 0 80 80" role="img" aria-hidden="true"><rect width="80" height="80" rx="22" fill="#112D43"/><path d="M19 59V23.5c0-6 7.4-8.6 11.2-4.1l20.9 24.9c3.8 4.6 11.2 1.9 11.2-4.1V21" fill="none" stroke="#59D7C1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="59" r="5" fill="#fff"/><circle cx="62.3" cy="21" r="5" fill="#59D7C1"/></svg>
     </div>
     <span class="nirantara-status"><i></i> LIVE PORTFOLIO DEMO</span>
   </div>
@@ -137,7 +136,7 @@
   <h3><a href="projects/nirantara.html">NIRANTARA</a></h3>
   <p>A deployed field-operations platform for infrastructure incident reporting. It connects technicians, dispatchers and supervisors through mapped incidents, QR-linked assets, quarantined evidence workflows and an encrypted, conflict-aware offline sync queue.</p>
   <div class="nirantara-preview" aria-hidden="true">
-    <div class="preview-sidebar"><b>N.</b><span></span><span></span><span></span><span></span></div>
+    <div class="preview-sidebar"><b>NR</b><span></span><span></span><span></span><span></span></div>
     <div class="preview-map"><div class="map-road road-a"></div><div class="map-road road-b"></div><div class="map-road road-c"></div><i class="pin pin-one"></i><i class="pin pin-two"></i><i class="pin pin-three"></i><div class="preview-ticket"><small>INCIDENT · NR-204</small><b>Water line inspection</b><span>Assigned · Field team</span></div></div>
   </div>
   <div class="tools"><span>FastAPI · Python</span><span>Neon PostgreSQL / PostGIS</span><span>Supabase Storage · S3 API</span><span>PWA · IndexedDB</span><span>MapLibre</span><span>Render</span></div>
