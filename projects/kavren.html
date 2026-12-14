@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ed">
+  <meta name="description" content="KAVREN — a Karnataka-first agricultural wholesale market intelligence platform built with FastAPI, PostgreSQL and explainable analytics.">
+  <title>KAVREN — Project Case Study | Sanjana K M</title>
+  <style>
+    :root{--paper:#f5f2ed;--paper2:#ebe7df;--ink:#17191c;--muted:#666b71;--line:#dcd7ce;--blue:#5363df;--green:#176b5f;--white:#fffefa;--navy:#172a35;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}.top{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:850;text-decoration:none;letter-spacing:-.06em}.brand span{color:var(--blue)}.back{font-size:12px;font-weight:750;text-decoration:none;color:#4c5359}.back:hover{color:var(--blue)}
+    .hero{margin:42px auto 0;padding:clamp(28px,5vw,58px);border-radius:26px;background:radial-gradient(circle at 90% 10%,#3b8e7b55,transparent 35%),linear-gradient(125deg,#192d39,#174f4d 70%,#176b5f);color:#f7faf8;display:grid;grid-template-columns:1.08fr .92fr;gap:38px;align-items:center;overflow:hidden}.eyebrow,.kicker{font-size:10px;font-weight:850;letter-spacing:.15em;text-transform:uppercase;color:#9ce1ca}.hero h1{font-size:clamp(46px,7vw,82px);letter-spacing:-.09em;line-height:.9;margin:20px 0}.hero p{font-size:15px;line-height:1.8;color:#d3e1df;max-width:620px;margin:0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.button{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border-radius:99px;text-decoration:none;font-size:11px;font-weight:850;border:1px solid #ffffff55;color:#f7faf8}.button.primary{background:#a9ebd3;color:#143b35;border-color:#a9ebd3}.button:hover{transform:translateY(-2px)}
+    .mock{background:#f9fbfa;color:#21343c;border:1px solid #ffffff80;border-radius:18px;padding:18px;box-shadow:0 22px 55px #081e2030}.mock-head{display:flex;justify-content:space-between;gap:12px;font-size:9px;font-weight:850;letter-spacing:.11em;color:#64727a}.mock-pill{border-radius:99px;padding:5px 8px;background:#e6f5ee;color:#28725d;font-size:8px}.mock-title{display:flex;align-items:baseline;justify-content:space-between;margin:18px 0 10px}.mock-title strong{font-size:20px;letter-spacing:-.05em}.mock-title span{font-size:9px;color:#829097}.chart{height:148px;border:1px solid #e4ebe7;border-radius:12px;background:linear-gradient(#f0f6f3 1px,transparent 1px),linear-gradient(90deg,#f0f6f3 1px,transparent 1px);background-size:100% 36px,48px 100%;overflow:hidden}.chart svg{width:100%;height:100%}.mock-foot{display:flex;justify-content:space-between;gap:8px;font-size:8px;color:#839097;margin-top:10px}
+    .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.tag{font-size:10px;font-weight:750;padding:8px 11px;border-radius:99px;background:#ffffff13;border:1px solid #ffffff25;color:#e9f2ef}
+    section{padding:72px 0 0}.section-head{display:grid;grid-template-columns:.65fr 1.35fr;gap:35px;margin-bottom:28px}.section-head .kicker{color:var(--blue)}h2{font-size:clamp(30px,4vw,46px);line-height:1;letter-spacing:-.07em;margin:0}.section-head p{font-size:14px;line-height:1.8;color:#575d64;margin:0;max-width:720px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;min-height:188px}.num{font-family:var(--serif);font-style:italic;font-size:25px;color:var(--blue)}.card h3{font-size:15px;letter-spacing:-.03em;margin:13px 0 9px}.card p{font-size:12px;line-height:1.7;color:#646970;margin:0}
+    .architecture{background:var(--navy);border-radius:22px;padding:28px;color:white}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;align-items:stretch}.step{border:1px solid #ffffff2a;background:#ffffff0b;border-radius:12px;padding:14px 12px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between}.step small{font-size:8px;letter-spacing:.13em;color:#a8daca;font-weight:850}.step strong{font-size:12px;line-height:1.4}.step span{font-size:9px;color:#c2d0d1}.arrow{text-align:center;color:#a8daca;align-self:center}
+    .details{display:grid;grid-template-columns:1fr 1fr;gap:15px}.detail{padding:22px;border:1px solid var(--line);border-radius:16px;background:#fffefa}.detail h3{font-size:15px;margin:0 0 10px}.detail p,.detail li{font-size:12px;line-height:1.75;color:#5f656c}.detail ul{padding-left:18px;margin:8px 0 0}.stack{display:flex;gap:7px;flex-wrap:wrap}.stack span{background:#edf2ef;border:1px solid #d9e4dd;color:#315b4d;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:750}
+    .note{padding:20px 22px;border-radius:16px;background:#fff4de;border:1px solid #eed9ac;color:#604b23;font-size:12px;line-height:1.75}.note strong{display:block;margin-bottom:5px;color:#4c3816}
+    .end{margin:72px auto 30px;padding:28px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;color:#71767b;font-size:11px}.end a{font-weight:800;text-decoration:none;color:var(--blue-dark,#3848c2)}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;margin-top:22px}.mock{max-width:620px}.section-head{grid-template-columns:1fr;gap:15px}.grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.step{min-height:75px}.details{grid-template-columns:1fr}.end{align-items:flex-start;flex-direction:column}}
+    @media(max-width:480px){.wrap{width:min(100% - 28px,1080px)}.grid{grid-template-columns:1fr}.hero h1{font-size:55px}.hero p{font-size:14px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="wrap top"><a class="brand" href="../index.html">S<span>.</span> K M</a><a class="back" href="../index.html#projects">← Back to projects</a></header>
+  <main class="wrap">
+    <section class="hero" style="padding-top:clamp(28px,5vw,58px)">
+      <div>
+        <div class="eyebrow">FLAGSHIP PROJECT · DATA ENGINEERING & MARKET INTELLIGENCE</div>
+        <h1>KAVREN<span style="color:#a9ebd3">.</span></h1>
+        <p>A Karnataka-first, India-expandable wholesale market intelligence workspace. KAVREN brings market observations together, compares mandi-level prices and arrivals, identifies unusual movements, and evaluates short-horizon price estimates with a measurable baseline.</p>
+        <div class="actions"><a class="button primary" href="https://kavren-market-intelligence-cnkg.onrender.com/" target="_blank" rel="noopener noreferrer">Open live application ↗</a><a class="button" href="https://github.com/sanjanakm31/kavren-market-intelligence" target="_blank" rel="noopener noreferrer">View source ↗</a><a class="button" href="https://kavren-market-intelligence-cnkg.onrender.com/docs" target="_blank" rel="noopener noreferrer">API docs ↗</a></div>
+        <div class="meta"><span class="tag">FastAPI · Python</span><span class="tag">PostgreSQL · SQLAlchemy</span><span class="tag">scikit-learn</span><span class="tag">Docker · Render</span></div>
+      </div>
+      <div class="mock" role="img" aria-label="Illustrative KAVREN market analytics preview using synthetic demonstration data">
+        <div class="mock-head"><span>KAVREN / MARKET OVERVIEW</span><span class="mock-pill">DEMO WORKSPACE</span></div>
+        <div class="mock-title"><strong>Price movement</strong><span>Illustrative series</span></div>
+        <div class="chart"><svg viewBox="0 0 500 160" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a9c79" stop-opacity=".24"/><stop offset="1" stop-color="#3a9c79" stop-opacity="0"/></linearGradient></defs><path d="M0 126 C30 116 42 118 65 105 S105 98 128 110 S165 88 188 91 S225 66 250 82 S287 93 312 69 S348 58 374 66 S417 39 442 51 S475 32 500 24 L500 160 L0 160Z" fill="url(#fill)"/><path d="M0 126 C30 116 42 118 65 105 S105 98 128 110 S165 88 188 91 S225 66 250 82 S287 93 312 69 S348 58 374 66 S417 39 442 51 S475 32 500 24" fill="none" stroke="#25866a" stroke-width="3" stroke-linecap="round"/><circle cx="374" cy="66" r="5" fill="#fff" stroke="#25866a" stroke-width="3"/><circle cx="500" cy="24" r="5" fill="#25866a"/></svg></div>
+        <div class="mock-foot"><span>Price trend visual · not a live quote</span><span>CSV / analytics</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><div class="kicker">01 / PROBLEM</div><h2>From scattered records to a usable market view.</h2></div><p>Wholesale-market information can be fragmented across daily reports, locations and commodities. KAVREN provides a consistent workflow for importing structured observations, validating them, comparing markets and inspecting historical behaviour without treating every data point as trustworthy by default.</p></div>
+      <div class="grid">
+        <article class="card"><div class="num">01</div><h3>Inconsistent source files</h3><p>Normalize CSV headers and values, validate dates and numeric fields, report rejected rows and preserve an ingestion audit trail.</p></article>
+        <article class="card"><div class="num">02</div><h3>Hard-to-compare markets</h3><p>Compare each market's latest available quote and expose the observation date so delayed submissions remain visible.</p></article>
+        <article class="card"><div class="num">03</div><h3>Unexplained movement</h3><p>Flag statistical deviations using trailing history and evaluate forecasts against a simple last-observation baseline.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><div class="kicker">02 / SYSTEM DESIGN</div><h2>Ingestion, persistence, analytics and delivery.</h2></div><p>The application is structured as a Python API with dedicated ingestion, analytics and security services. PostgreSQL stores normalized observations and account/session data; Alembic tracks schema changes; the same service serves the responsive frontend and authenticated API.</p></div>
+      <div class="architecture"><div class="flow">
+        <div class="step"><small>01 · INPUT</small><strong>Official CSV export</strong><span>Optional source adapter</span></div>
+        <div class="step"><small>02 · INGESTION</small><strong>Normalize & validate</strong><span>Reject invalid rows · upsert</span></div>
+        <div class="step"><small>03 · STORAGE</small><strong>PostgreSQL</strong><span>Observations · audit · users</span></div>
+        <div class="step"><small>04 · ANALYTICS</small><strong>Compare · detect · forecast</strong><span>Explainable signals</span></div>
+        <div class="step"><small>05 · EXPERIENCE</small><strong>FastAPI + dashboard</strong><span>Authenticated workspace</span></div>
+      </div></div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><div class="kicker">03 / ENGINEERING</div><h2>What the system actually does.</h2></div><p>Each analytical feature is tied to an explicit method and caveat. The project emphasizes inspectable data handling and reproducible evaluation instead of presenting unexplained scores or guaranteed price predictions.</p></div>
+      <div class="details">
+        <article class="detail"><h3>Data engineering pipeline</h3><ul><li>Header normalization and field mapping for CSV imports.</li><li>Date and numeric validation with rejected-row reporting.</li><li>Bounded-batch upserts on a natural key to make repeat imports idempotent.</li><li>Ingestion run records for imported, updated and rejected row counts.</li></ul></article>
+        <article class="detail"><h3>Market analytics</h3><ul><li>Historical daily price and arrival aggregation.</li><li>Latest available quote per market with visible reporting dates.</li><li>Commodity and state filtering across the shared market workspace.</li><li>Market summary and comparison endpoints.</li></ul></article>
+        <article class="detail"><h3>Anomaly detection</h3><ul><li>Per-market trailing history using prior observations only.</li><li>Median and median absolute deviation (MAD) for robust deviation scoring.</li><li>Price percentage guardrail and arrival-vs-history checks.</li><li>Signals are statistical flags, not proof of manipulation or causation.</li></ul></article>
+        <article class="detail"><h3>Forecast evaluation</h3><ul><li>Lagged-price and calendar features in a Ridge regression pipeline.</li><li>Chronological holdout to avoid random time-series leakage.</li><li>MAE and WAPE reporting against a naive last-observation baseline.</li><li>Forecasts remain experimental and may not beat the baseline.</li></ul></article>
+        <article class="detail"><h3>Account and session security</h3><ul><li>PBKDF2-HMAC-SHA256 password hashing.</li><li>Cryptographically random opaque session tokens; only token digests are stored.</li><li>HTTP-only, SameSite=Lax cookies, Secure in production over HTTPS.</li><li>Authenticated market and ingestion endpoints.</li></ul></article>
+        <article class="detail"><h3>Deployment and quality</h3><ul><li>Docker image and startup migration script.</li><li>Alembic schema revisions for market data and account/session tables.</li><li>PostgreSQL in deployment; SQLite supported for local development.</li><li>Automated tests, CI workflow and readiness health check.</li></ul></article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><div class="kicker">04 / TECHNOLOGY</div><h2>Built as a deployable application.</h2></div><p>The repository includes the application, database migrations, sample data, automated tests, Docker configuration, Render Blueprint and technical documentation.</p></div>
+      <div class="detail"><div class="stack"><span>Python 3.12</span><span>FastAPI</span><span>SQLAlchemy 2</span><span>PostgreSQL</span><span>SQLite</span><span>Alembic</span><span>NumPy</span><span>scikit-learn</span><span>Ridge Regression</span><span>HTML · CSS · JavaScript</span><span>Docker</span><span>GitHub Actions</span><span>Render</span><span>Supabase PostgreSQL</span><span>Pytest</span></div></div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><div class="kicker">05 / DATA HONESTY</div><h2>Clear boundaries matter.</h2></div><p>The project is designed to accept verified official market exports, but its bundled dataset is a deterministic demonstration fixture. The portfolio demo must not be mistaken for a live market feed.</p></div>
+      <div class="note"><strong>Current live demo uses synthetic market data.</strong>The seeded workspace contains six demo commodities (Tomato, Onion, Potato, Turmeric, Maize and Coconut) and eight illustrative Karnataka market labels. The seeded market labels and numeric observations are synthetic. The optional Data.gov.in adapter is disabled unless configured. Import a verified AGMARKNET/Open Government Data export before using the figures for real purchasing or selling decisions. Accounts are individual, while market observations and ingestion history are shared across signed-in users; email verification and self-service password reset are not included.</div>
+    </section>
+    <footer class="end"><span>© 2026 Sanjana K M · KAVREN project case study</span><a href="../index.html#projects">Back to portfolio ↑</a></footer>
+  </main>
+</body>
+</html>
