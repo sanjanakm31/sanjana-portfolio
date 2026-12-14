@@ -67,143 +67,175 @@
 .collection a:hover,.source:hover{text-decoration:underline}
 @media(max-width:700px){#projects .studio-grid,.collection ul{grid-template-columns:1fr}}
 </style><style>@media(min-width:901px){#projects .studio-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#projects .project-card:first-child{grid-column:span 2}#projects .project-card:last-child{grid-column:span 2}}</style><style>
-/* NIRANTARA identity — matched to the live app */
-#projects .nirantara-card{grid-column:span 2!important;position:relative;overflow:hidden;background:linear-gradient(145deg,#102a3e 0%,#193b52 62%,#125d63 100%)!important;color:#fff!important;border:1px solid #24566b!important;padding:clamp(24px,4vw,42px)!important;gap:17px!important}
-#projects .nirantara-card:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff12;border-radius:50%;right:-120px;top:-210px;box-shadow:0 0 0 36px #ffffff08,0 0 0 72px #ffffff05;pointer-events:none}
-.nirantara-card .nirantara-card-top{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1}
-.nirantara-mark{width:54px;height:54px;display:grid;place-items:center;border:0;border-radius:14px;background:transparent;overflow:hidden}
-.nirantara-mark img{width:54px;height:54px;display:block;object-fit:contain}
-.nirantara-status{font-size:9px;letter-spacing:.14em;font-weight:800;color:#59d7c1;border:1px solid #59d7c155;border-radius:99px;padding:8px 11px}
-.nirantara-status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#59d7c1;margin-right:7px;box-shadow:0 0 0 4px #59d7c122}
-#projects .nirantara-card .project-kicker{color:#82dccc!important;margin:4px 0 0}
-#projects .nirantara-card h3{font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.075em}
-#projects .nirantara-card h3 a{color:#fff;text-decoration:none}
-#projects .nirantara-card p{color:#c1d4dd!important;max-width:68ch;line-height:1.7}
-#projects .nirantara-card .tools span{background:#ffffff0d;color:#eaf3f5;border:1px solid #ffffff25}
-.nirantara-preview{height:210px;border:1px solid #ffffff26;border-radius:17px;overflow:hidden;display:grid;grid-template-columns:56px 1fr;background:#f3f7f8;position:relative;z-index:1}
-.preview-sidebar{background:#112d43;display:flex;flex-direction:column;align-items:center;gap:13px;padding:12px 7px;color:#59d7c1}
-.preview-sidebar b{font-size:15px}.preview-sidebar span{width:15px;height:15px;border-radius:5px;background:#ffffff20}
-.preview-map{position:relative;overflow:hidden;background-color:#f3f7f8;background-image:linear-gradient(30deg,transparent 47%,#dce6ea 48%,#dce6ea 50%,transparent 51%),linear-gradient(120deg,transparent 47%,#e7eff2 48%,#e7eff2 50%,transparent 51%);background-size:120px 95px,150px 110px}
-.map-road{position:absolute;height:10px;background:#fff;border:1px solid #dce6ea;border-radius:99px;transform-origin:left center}
-.road-a{width:120%;left:-5%;top:38%;transform:rotate(-13deg)}.road-b{width:100%;left:20%;top:78%;transform:rotate(-40deg)}.road-c{width:90%;left:36%;top:5%;transform:rotate(68deg)}
-.pin{position:absolute;width:12px;height:12px;border:3px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 8px #1d343455}
-.pin-one{background:#d94848;left:25%;top:31%}.pin-two{background:#26866d;left:68%;top:53%}.pin-three{background:#d6a52e;left:82%;top:20%}
-.preview-ticket{position:absolute;left:12px;bottom:9px;background:#fff;border:1px solid #dce6ea;border-radius:9px;padding:8px 10px;box-shadow:0 8px 25px #243b3020;display:flex;flex-direction:column;gap:3px;min-width:175px;color:#192f40}
-.preview-ticket small{font-size:7px;letter-spacing:.12em;color:#6b7d8c;font-weight:800}.preview-ticket b{font-size:10px}.preview-ticket span{font-size:8px;color:#6b7d8c}
-#projects .nirantara-card .links{position:relative;z-index:1;gap:10px}
-#projects .nirantara-card .links a{color:#f2f8f8;border:1px solid #ffffff45;border-radius:99px;padding:10px 15px;text-decoration:none}
-#projects .nirantara-card .links a.primary{background:#59d7c1;color:#112d43;border-color:#59d7c1}
-#projects .nirantara-card .links a:hover{transform:translateY(-2px);border-color:#59d7c1}
-@media(max-width:600px){#projects .nirantara-card{width:100%;padding:24px!important}.nirantara-preview{height:175px}.nirantara-status{font-size:8px;padding:7px 8px}.preview-ticket{min-width:155px}.preview-ticket b{font-size:10px}}</style>
-
-<style>
-/* AuthWeave — compact charcoal and sage identity */
-#projects .authweave-card{
-  grid-column:auto!important;
-  align-self:start;
-  min-height:0;
+/* NIRANTARA + AuthWeave — paired, equal-size featured cards */
+#projects .studio-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch;
+}
+#projects .studio-grid>.project-card{grid-column:auto!important}
+#projects .studio-grid>.nirantara-card,
+#projects .studio-grid>.authweave-card{
+  box-sizing:border-box;
+  height:438px;
+  min-height:438px;
+  max-height:438px;
+  align-self:stretch;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:10px;
   padding:22px;
-  gap:12px;
   position:relative;
   overflow:hidden;
-  color:#edf1e7;
-  background:
-    radial-gradient(circle at 93% 7%,#66775230,transparent 38%),
-    linear-gradient(150deg,#222922 0%,#2d352c 100%);
-  border:1px solid #53604b;
+  border-radius:20px;
   box-shadow:0 12px 30px #18201718;
 }
+#projects .studio-grid>.nirantara-card{
+  color:#f5fbfc!important;
+  background:linear-gradient(145deg,#102a3e 0%,#193b52 62%,#125d63 100%)!important;
+  border:1px solid #24566b!important;
+}
+#projects .studio-grid>.authweave-card{
+  color:#edf1e7!important;
+  background:radial-gradient(circle at 93% 7%,#66775230,transparent 38%),linear-gradient(150deg,#222922 0%,#2d352c 100%)!important;
+  border:1px solid #53604b!important;
+}
+#projects .nirantara-card:after,
 #projects .authweave-card:after{
-  content:"";
-  position:absolute;
-  width:190px;height:190px;
-  right:-90px;bottom:-112px;
-  border:1px solid #c2d0ad20;
-  border-radius:50%;
-  box-shadow:0 0 0 20px #c2d0ad09,0 0 0 40px #c2d0ad06;
+  content:"";position:absolute;width:220px;height:220px;
+  right:-115px;top:-125px;border:1px solid #ffffff15;border-radius:50%;
+  box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff05;
   pointer-events:none;
 }
-.authweave-card-top{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;position:relative;z-index:1;
+#projects .project-top{
+  min-height:42px;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;position:relative;z-index:1;
 }
-.authweave-mark{
-  width:42px;height:42px;display:grid;place-items:center;
-  border-radius:13px;background:#b7c59f;color:#283025;
+#projects .project-mark{
+  width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;
+  border-radius:12px;overflow:hidden;
+}
+#projects .nirantara-mark{background:transparent}
+#projects .nirantara-mark img{width:42px;height:42px;display:block;object-fit:contain}
+#projects .authweave-mark{
+  background:#b7c59f;color:#283025;
   font:800 13px/1 var(--sans);letter-spacing:-.04em;
   box-shadow:inset 0 0 0 1px #e8f0dc55;
 }
-.authweave-status{
-  display:inline-flex;align-items:center;
-  border:1px solid #9caf8050;border-radius:99px;
-  padding:7px 9px;color:#d3dfc2;
+#projects .project-live{
+  display:inline-flex;align-items:center;white-space:nowrap;
+  border:1px solid;border-radius:99px;padding:7px 10px;
   font-size:8px;font-weight:800;letter-spacing:.13em;
 }
-.authweave-status i{
-  width:6px;height:6px;border-radius:50%;display:inline-block;
-  background:#b7d19b;margin-right:7px;box-shadow:0 0 0 3px #b7d19b1c;
+#projects .project-live i{
+  width:6px;height:6px;flex:0 0 6px;border-radius:50%;
+  display:inline-block;margin-right:7px;
 }
+#projects .nirantara-live{color:#8de2d2;border-color:#59d7c155}
+#projects .nirantara-live i{background:#59d7c1;box-shadow:0 0 0 3px #59d7c122}
+#projects .authweave-live{color:#d3dfc2;border-color:#9caf8050}
+#projects .authweave-live i{background:#b7d19b;box-shadow:0 0 0 3px #b7d19b1c}
+#projects .nirantara-card .project-kicker,
 #projects .authweave-card .project-kicker{
-  color:#b8c9a1!important;font-size:.69rem;
-  letter-spacing:.08em;text-transform:uppercase;
+  margin:2px 0 0!important;
+  font-size:.68rem;line-height:1.3;letter-spacing:.09em;text-transform:uppercase;
 }
+#projects .nirantara-card .project-kicker{color:#82dccc!important}
+#projects .authweave-card .project-kicker{color:#b8c9a1!important}
+#projects .nirantara-card h3,
 #projects .authweave-card h3{
-  color:#f0f3e9;font-size:clamp(1.65rem,2.1vw,2rem);
-  letter-spacing:-.06em;
+  margin:0!important;font-size:1.75rem!important;line-height:1.05;
+  letter-spacing:-.06em!important;
 }
-#projects .authweave-card h3 a{color:inherit;text-decoration:none}
+#projects .nirantara-card h3 a,
+#projects .authweave-card h3 a{color:#fff;text-decoration:none}
+#projects .nirantara-card p,
 #projects .authweave-card p{
-  color:#c8d0c0!important;font-size:.82rem;line-height:1.62;
+  margin:0!important;max-width:none!important;
+  min-height:4.55em;max-height:4.55em;overflow:hidden;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;
+  font-size:.79rem;line-height:1.52;
 }
-.authweave-graph{
-  height:80px;display:flex;flex-direction:column;justify-content:center;
-  gap:2px;padding:5px 10px 7px;
-  border:1px solid #65735b55;border-radius:13px;
+#projects .nirantara-card p{color:#c1d4dd!important}
+#projects .authweave-card p{color:#c8d0c0!important}
+#projects .project-preview{
+  box-sizing:border-box;width:100%;height:88px;min-height:88px;max-height:88px;
+  flex:0 0 88px;border-radius:13px;overflow:hidden;
+  position:relative;z-index:1;
+}
+#projects .nirantara-preview{
+  display:grid;grid-template-columns:42px 1fr;
+  border:1px solid #ffffff26;background:#f3f7f8;
+}
+#projects .preview-sidebar{
+  background:#112d43;display:flex;flex-direction:column;align-items:center;
+  gap:7px;padding:7px 5px;color:#59d7c1;
+}
+#projects .preview-sidebar b{font-size:11px}
+#projects .preview-sidebar span{width:10px;height:10px;border-radius:4px;background:#ffffff20}
+#projects .preview-map{position:relative;overflow:hidden;background-color:#f3f7f8;
+  background-image:linear-gradient(30deg,transparent 47%,#dce6ea 48%,#dce6ea 50%,transparent 51%),linear-gradient(120deg,transparent 47%,#e7eff2 48%,#e7eff2 50%,transparent 51%);
+  background-size:100px 75px,120px 85px;
+}
+#projects .map-road{position:absolute;height:7px;background:#fff;border:1px solid #dce6ea;border-radius:99px;transform-origin:left center}
+#projects .preview-ticket{position:absolute;left:7px;bottom:5px;min-width:132px;padding:4px 6px;gap:1px;border-radius:6px}
+#projects .preview-ticket small{font-size:6px}
+#projects .preview-ticket b{font-size:8px}
+#projects .preview-ticket span{font-size:7px}
+#projects .authweave-graph{
+  display:flex;flex-direction:column;justify-content:center;gap:0;
+  padding:4px 10px 5px;border:1px solid #65735b55;
   background:linear-gradient(135deg,#1c231d,#283128);
-  position:relative;z-index:1;overflow:hidden;
 }
-.authweave-graph svg{width:100%;height:53px;overflow:visible}
-.authweave-graph svg path{
+#projects .authweave-graph svg{width:100%;height:58px;display:block}
+#projects .authweave-graph svg path{
   fill:none;stroke:#aabb91;stroke-width:1.5;
   stroke-linecap:round;stroke-linejoin:round;opacity:.75;
 }
-.authweave-graph svg circle{
-  fill:#b7c59f;stroke:#293328;stroke-width:2;
-}
-.authweave-graph svg circle:nth-of-type(3){fill:#e0e8ce;stroke:#8fa27a;stroke-width:3}
-.authweave-graph-caption{
+#projects .authweave-graph svg circle{fill:#b7c59f;stroke:#293328;stroke-width:2}
+#projects .authweave-graph svg circle:nth-of-type(3){fill:#e0e8ce;stroke:#8fa27a;stroke-width:3}
+#projects .authweave-graph-caption{
   display:flex;align-items:center;justify-content:center;gap:7px;
   color:#b8c5ad;font-size:7px;font-weight:800;letter-spacing:.14em;
 }
-.authweave-graph-caption b{color:#91a47c;font-size:9px}
-#projects .authweave-card .tools{position:relative;z-index:1;gap:5px}
+#projects .authweave-graph-caption b{color:#91a47c;font-size:9px}
+#projects .nirantara-card .tools,
+#projects .authweave-card .tools{
+  display:flex;flex-wrap:wrap;gap:5px;margin:0;min-height:44px;
+  align-content:flex-start;position:relative;z-index:1;
+}
+#projects .nirantara-card .tools span,
 #projects .authweave-card .tools span{
-  background:#394437;color:#dce5d1;border-color:#59694f;
-  font-size:.68rem;padding:4px 7px;
+  font-size:.66rem;line-height:1.25;padding:4px 7px;
+  border-radius:99px;
 }
-#projects .authweave-card .links{
-  position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;
-  margin-top:auto;padding-top:4px;
+#projects .nirantara-card .tools span{background:#ffffff0d;color:#eaf3f5;border:1px solid #ffffff25}
+#projects .authweave-card .tools span{background:#394437;color:#dce5d1;border:1px solid #59694f}
+#projects .project-actions{
+  display:flex;align-items:center;gap:8px;flex-wrap:nowrap;
+  margin-top:auto;padding-top:0;position:relative;z-index:1;
 }
-#projects .authweave-card .links a{
-  border:1px solid #82927470;border-radius:99px;
-  padding:8px 11px;color:#e2ead8;text-decoration:none;
-  font-size:10px;font-weight:800;
+#projects .project-actions a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:34px;box-sizing:border-box;
+  padding:8px 13px;border:1px solid;border-radius:99px;
+  text-decoration:none;font-size:10px;font-weight:800;white-space:nowrap;
 }
-#projects .authweave-card .links a.primary{
-  background:#b7c59f;border-color:#b7c59f;color:#263023;
+#projects .nirantara-card .project-actions a{color:#f2f8f8;border-color:#ffffff45}
+#projects .nirantara-card .project-actions a.primary{background:#59d7c1;color:#112d43;border-color:#59d7c1}
+#projects .authweave-card .project-actions a{color:#e2ead8;border-color:#82927470}
+#projects .authweave-card .project-actions a.primary{background:#b7c59f;color:#263023;border-color:#b7c59f}
+#projects .project-actions a:hover{transform:translateY(-2px)}
+@media(max-width:760px){
+  #projects .studio-grid{grid-template-columns:1fr!important}
+  #projects .studio-grid>.nirantara-card,
+  #projects .studio-grid>.authweave-card{height:438px;min-height:438px;max-height:438px}
 }
-#projects .authweave-card .links a:hover{
-  transform:translateY(-2px);border-color:#c8d8b1;
-}
-@media(max-width:900px){
-  #projects .nirantara-card{grid-column:1/-1!important}
-}
-@media(max-width:700px){
-  #projects .nirantara-card{grid-column:auto!important}
-  #projects .authweave-card{width:100%}
-}
-</style>
+@media(max-width:360px){
+  #projects .studio-grid>.nirantara-card,
+  #projects .studio-grid>.authweave-card{padding:18px;gap:9px}
+  #projects .project-actions a{padding:7px 10px}
+}</style>
 
 </head>
 <body>
@@ -236,45 +268,40 @@
     
     
     <section class="wrap" id="projects"><div class="row"><h2>Featured <em>projects.</em></h2></div><div class="studio-grid"><article class="project-card nirantara-card" data-category="Web">
-  <div class="nirantara-card-top">
-    <div class="nirantara-mark" aria-label="Nirantara logo">
-      <img src="https://raw.githubusercontent.com/sanjanakm31/Nirantara/main/static/logo-mark.svg" alt="NIRANTARA logo" width="54" height="54">
-    </div>
-    <span class="nirantara-status"><i></i> LIVE PORTFOLIO DEMO</span>
+  <div class="project-top">
+    <span class="project-mark nirantara-mark" aria-label="NIRANTARA logo">
+      <img src="https://raw.githubusercontent.com/sanjanakm31/Nirantara/main/static/logo-mark.svg" alt="" width="42" height="42">
+    </span>
+    <span class="project-live nirantara-live"><i></i> LIVE DEMO</span>
   </div>
   <div class="project-kicker">Offline-aware field operations</div>
   <h3><a href="projects/nirantara.html">NIRANTARA</a></h3>
-  <p>A deployed field-operations platform for infrastructure incident reporting. It connects technicians, dispatchers and supervisors through mapped incidents, QR-linked assets, quarantined evidence workflows and an encrypted, conflict-aware offline sync queue.</p>
-  <div class="nirantara-preview" aria-hidden="true">
+  <p>Maps infrastructure incidents and QR-linked assets for field teams, combining role-based dispatch workflows, photo evidence and offline-first technician reporting.</p>
+  <div class="nirantara-preview project-preview" aria-hidden="true">
     <div class="preview-sidebar"><b>NR</b><span></span><span></span><span></span><span></span></div>
     <div class="preview-map"><div class="map-road road-a"></div><div class="map-road road-b"></div><div class="map-road road-c"></div><i class="pin pin-one"></i><i class="pin pin-two"></i><i class="pin pin-three"></i><div class="preview-ticket"><small>INCIDENT · NR-204</small><b>Water line inspection</b><span>Assigned · Field team</span></div></div>
   </div>
-  <div class="tools"><span>FastAPI · Python</span><span>Neon PostgreSQL / PostGIS</span><span>Supabase Storage · S3 API</span><span>PWA · IndexedDB</span><span>MapLibre</span><span>Render</span></div>
-  <div class="links"><a class="primary" href="projects/nirantara.html">Explore case study ↗</a><a href="https://nirantara-portfolio.onrender.com/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/sanjanakm31/Nirantara" target="_blank" rel="noopener">GitHub</a></div>
+  <div class="tools"><span>FastAPI · Python</span><span>PostgreSQL · PostGIS</span><span>Supabase Storage</span><span>PWA · IndexedDB</span><span>MapLibre</span></div>
+  <div class="links project-actions"><a class="primary" href="https://nirantara-portfolio.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/sanjanakm31/Nirantara" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
 </article>
 <article class="project-card authweave-card" data-category="Security">
-  <div class="authweave-card-top">
-    <span class="authweave-mark" aria-hidden="true">AW</span>
-    <span class="authweave-status"><i></i> LIVE DEMO</span>
+  <div class="project-top">
+    <span class="project-mark authweave-mark" aria-hidden="true">AW</span>
+    <span class="project-live authweave-live"><i></i> LIVE DEMO</span>
   </div>
   <div class="project-kicker">Identity threat investigation</div>
   <h3><a href="https://authweave-vc1r.onrender.com/" target="_blank" rel="noopener noreferrer">AuthWeave</a></h3>
-  <p>Correlates Windows authentication and directory events into explainable, ATT&amp;CK-mapped identity-attack leads, with graph-based investigations and integrity-checked evidence exports.</p>
-  <div class="authweave-graph" aria-hidden="true">
+  <p>Correlates Windows authentication and directory events into ATT&amp;CK-mapped attack leads, with graph-based investigations, case workflows and integrity-checked evidence exports.</p>
+  <div class="authweave-graph project-preview" aria-hidden="true">
     <svg viewBox="0 0 360 78" role="presentation" focusable="false">
       <path d="M24 41 L103 18 L176 43 L249 17 L336 40 M103 18 L176 67 L249 17 M176 43 L249 60 L336 40" />
-      <circle cx="24" cy="41" r="7" />
-      <circle cx="103" cy="18" r="6" />
-      <circle cx="176" cy="43" r="8" />
-      <circle cx="176" cy="67" r="5" />
-      <circle cx="249" cy="17" r="6" />
-      <circle cx="249" cy="60" r="5" />
-      <circle cx="336" cy="40" r="7" />
+      <circle cx="24" cy="41" r="7" /><circle cx="103" cy="18" r="6" /><circle cx="176" cy="43" r="8" />
+      <circle cx="176" cy="67" r="5" /><circle cx="249" cy="17" r="6" /><circle cx="249" cy="60" r="5" /><circle cx="336" cy="40" r="7" />
     </svg>
     <span class="authweave-graph-caption">EVENTS <b>→</b> CORRELATION <b>→</b> CASE</span>
   </div>
   <div class="tools"><span>FastAPI · Python</span><span>React · TypeScript</span><span>PostgreSQL</span><span>NetworkX · Cytoscape</span><span>SHA-256 · HMAC</span></div>
-  <div class="links"><a class="primary" href="https://authweave-vc1r.onrender.com/" target="_blank" rel="noopener noreferrer">Open platform ↗</a><a href="https://github.com/sanjanakm31/authweave-identity-investigation" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <div class="links project-actions"><a class="primary" href="https://authweave-vc1r.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/sanjanakm31/authweave-identity-investigation" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
 </article>
 <article class="project-card" data-category="AI & data"><div class="tile-head"><span class="tile-icon" aria-hidden="true">✓</span><div class="project-kicker">Retrieval evaluation</div></div><h3><a href="projects/policygate/">PolicyGate</a></h3><p>Compares an extractive reader with an LLM on the same date-filtered policies. The LLM passed 7 of 8 challenge cases, but one critical citation error blocked release.</p><div class="tools"><span>Python</span><span>RAG</span><span>Ollama</span><span>TF-IDF</span></div><div class="links"><a class="primary" href="projects/policygate/llm-review.html" aria-label="Open LLM evaluation dashboard for PolicyGate">Open LLM dashboard ↗</a><a href="projects/policygate/">Case study</a></div></article>
 <article class="project-card" data-category="AI & data"><div class="tile-head"><span class="tile-icon" aria-hidden="true">Δ</span><div class="project-kicker">Data engineering</div></div><h3><a href="projects/variancetrail/">VarianceTrail</a></h3><p>Rebuilds weekly sales totals from transaction records. A late return and a corrected sale explain a ₹3,000 change to a previously published total.</p><div class="tools"><span>Python</span><span>PostgreSQL</span><span>dbt</span><span>DuckDB</span></div><div class="links"><a class="primary" href="projects/variancetrail/report.html" aria-label="Open dashboard for VarianceTrail">Open dashboard ↗</a><a href="projects/variancetrail/">Case study</a></div></article><article class="project-card" data-category="AI & data"><div class="tile-head"><span class="tile-icon" aria-hidden="true">≋</span><div class="project-kicker">Inference scheduling</div></div><h3><a href="projects/queueshift/overview.html">QueueShift</a></h3><p>Replays the same 42 simulated requests under three scheduling policies. Giving chat priority reduced its p95 time to first token from 5.04 s to 1.48 s and delayed batch completion by 1.94 s.</p><div class="tools"><span>Python</span><span>SQLite</span><span>Simulation</span></div><div class="links"><a class="primary" href="projects/queueshift/" aria-label="Open dashboard for QueueShift">Open dashboard ↗</a><a href="https://github.com/sanjanakm31/QueueShift">Source code</a></div></article>
