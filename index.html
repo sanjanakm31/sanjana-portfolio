@@ -68,7 +68,7 @@
 @media(max-width:700px){#projects .studio-grid,.collection ul{grid-template-columns:1fr}}
 </style><style>@media(min-width:901px){#projects .studio-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#projects .project-card:first-child{grid-column:span 2}#projects .project-card:last-child{grid-column:span 2}}</style><style>
 /* NIRANTARA identity — matched to the live app */
-#projects .nirantara-card{grid-column:1/-1!important;position:relative;overflow:hidden;background:linear-gradient(145deg,#102a3e 0%,#193b52 62%,#125d63 100%)!important;color:#fff!important;border:1px solid #24566b!important;padding:clamp(24px,4vw,42px)!important;gap:17px!important}
+#projects .nirantara-card{grid-column:span 2!important;position:relative;overflow:hidden;background:linear-gradient(145deg,#102a3e 0%,#193b52 62%,#125d63 100%)!important;color:#fff!important;border:1px solid #24566b!important;padding:clamp(24px,4vw,42px)!important;gap:17px!important}
 #projects .nirantara-card:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff12;border-radius:50%;right:-120px;top:-210px;box-shadow:0 0 0 36px #ffffff08,0 0 0 72px #ffffff05;pointer-events:none}
 .nirantara-card .nirantara-card-top{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1}
 .nirantara-mark{width:54px;height:54px;display:grid;place-items:center;border:0;border-radius:14px;background:transparent;overflow:hidden}
@@ -95,6 +95,116 @@
 #projects .nirantara-card .links a.primary{background:#59d7c1;color:#112d43;border-color:#59d7c1}
 #projects .nirantara-card .links a:hover{transform:translateY(-2px);border-color:#59d7c1}
 @media(max-width:600px){#projects .nirantara-card{width:100%;padding:24px!important}.nirantara-preview{height:175px}.nirantara-status{font-size:8px;padding:7px 8px}.preview-ticket{min-width:155px}.preview-ticket b{font-size:10px}}</style>
+
+<style>
+/* AuthWeave — compact charcoal and sage identity */
+#projects .authweave-card{
+  grid-column:auto!important;
+  align-self:start;
+  min-height:0;
+  padding:22px;
+  gap:12px;
+  position:relative;
+  overflow:hidden;
+  color:#edf1e7;
+  background:
+    radial-gradient(circle at 93% 7%,#66775230,transparent 38%),
+    linear-gradient(150deg,#222922 0%,#2d352c 100%);
+  border:1px solid #53604b;
+  box-shadow:0 12px 30px #18201718;
+}
+#projects .authweave-card:after{
+  content:"";
+  position:absolute;
+  width:190px;height:190px;
+  right:-90px;bottom:-112px;
+  border:1px solid #c2d0ad20;
+  border-radius:50%;
+  box-shadow:0 0 0 20px #c2d0ad09,0 0 0 40px #c2d0ad06;
+  pointer-events:none;
+}
+.authweave-card-top{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;position:relative;z-index:1;
+}
+.authweave-mark{
+  width:42px;height:42px;display:grid;place-items:center;
+  border-radius:13px;background:#b7c59f;color:#283025;
+  font:800 13px/1 var(--sans);letter-spacing:-.04em;
+  box-shadow:inset 0 0 0 1px #e8f0dc55;
+}
+.authweave-status{
+  display:inline-flex;align-items:center;
+  border:1px solid #9caf8050;border-radius:99px;
+  padding:7px 9px;color:#d3dfc2;
+  font-size:8px;font-weight:800;letter-spacing:.13em;
+}
+.authweave-status i{
+  width:6px;height:6px;border-radius:50%;display:inline-block;
+  background:#b7d19b;margin-right:7px;box-shadow:0 0 0 3px #b7d19b1c;
+}
+#projects .authweave-card .project-kicker{
+  color:#b8c9a1!important;font-size:.69rem;
+  letter-spacing:.08em;text-transform:uppercase;
+}
+#projects .authweave-card h3{
+  color:#f0f3e9;font-size:clamp(1.65rem,2.1vw,2rem);
+  letter-spacing:-.06em;
+}
+#projects .authweave-card h3 a{color:inherit;text-decoration:none}
+#projects .authweave-card p{
+  color:#c8d0c0!important;font-size:.82rem;line-height:1.62;
+}
+.authweave-graph{
+  height:80px;display:flex;flex-direction:column;justify-content:center;
+  gap:2px;padding:5px 10px 7px;
+  border:1px solid #65735b55;border-radius:13px;
+  background:linear-gradient(135deg,#1c231d,#283128);
+  position:relative;z-index:1;overflow:hidden;
+}
+.authweave-graph svg{width:100%;height:53px;overflow:visible}
+.authweave-graph svg path{
+  fill:none;stroke:#aabb91;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;opacity:.75;
+}
+.authweave-graph svg circle{
+  fill:#b7c59f;stroke:#293328;stroke-width:2;
+}
+.authweave-graph svg circle:nth-of-type(3){fill:#e0e8ce;stroke:#8fa27a;stroke-width:3}
+.authweave-graph-caption{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  color:#b8c5ad;font-size:7px;font-weight:800;letter-spacing:.14em;
+}
+.authweave-graph-caption b{color:#91a47c;font-size:9px}
+#projects .authweave-card .tools{position:relative;z-index:1;gap:5px}
+#projects .authweave-card .tools span{
+  background:#394437;color:#dce5d1;border-color:#59694f;
+  font-size:.68rem;padding:4px 7px;
+}
+#projects .authweave-card .links{
+  position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;
+  margin-top:auto;padding-top:4px;
+}
+#projects .authweave-card .links a{
+  border:1px solid #82927470;border-radius:99px;
+  padding:8px 11px;color:#e2ead8;text-decoration:none;
+  font-size:10px;font-weight:800;
+}
+#projects .authweave-card .links a.primary{
+  background:#b7c59f;border-color:#b7c59f;color:#263023;
+}
+#projects .authweave-card .links a:hover{
+  transform:translateY(-2px);border-color:#c8d8b1;
+}
+@media(max-width:900px){
+  #projects .nirantara-card{grid-column:1/-1!important}
+}
+@media(max-width:700px){
+  #projects .nirantara-card{grid-column:auto!important}
+  #projects .authweave-card{width:100%}
+}
+</style>
+
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -141,6 +251,30 @@
   </div>
   <div class="tools"><span>FastAPI · Python</span><span>Neon PostgreSQL / PostGIS</span><span>Supabase Storage · S3 API</span><span>PWA · IndexedDB</span><span>MapLibre</span><span>Render</span></div>
   <div class="links"><a class="primary" href="projects/nirantara.html">Explore case study ↗</a><a href="https://nirantara-portfolio.onrender.com/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/sanjanakm31/Nirantara" target="_blank" rel="noopener">GitHub</a></div>
+</article>
+<article class="project-card authweave-card" data-category="Security">
+  <div class="authweave-card-top">
+    <span class="authweave-mark" aria-hidden="true">AW</span>
+    <span class="authweave-status"><i></i> LIVE DEMO</span>
+  </div>
+  <div class="project-kicker">Identity threat investigation</div>
+  <h3><a href="https://authweave-vc1r.onrender.com/" target="_blank" rel="noopener noreferrer">AuthWeave</a></h3>
+  <p>Correlates Windows authentication and directory events into explainable, ATT&amp;CK-mapped identity-attack leads, with graph-based investigations and integrity-checked evidence exports.</p>
+  <div class="authweave-graph" aria-hidden="true">
+    <svg viewBox="0 0 360 78" role="presentation" focusable="false">
+      <path d="M24 41 L103 18 L176 43 L249 17 L336 40 M103 18 L176 67 L249 17 M176 43 L249 60 L336 40" />
+      <circle cx="24" cy="41" r="7" />
+      <circle cx="103" cy="18" r="6" />
+      <circle cx="176" cy="43" r="8" />
+      <circle cx="176" cy="67" r="5" />
+      <circle cx="249" cy="17" r="6" />
+      <circle cx="249" cy="60" r="5" />
+      <circle cx="336" cy="40" r="7" />
+    </svg>
+    <span class="authweave-graph-caption">EVENTS <b>→</b> CORRELATION <b>→</b> CASE</span>
+  </div>
+  <div class="tools"><span>FastAPI · Python</span><span>React · TypeScript</span><span>PostgreSQL</span><span>NetworkX · Cytoscape</span><span>SHA-256 · HMAC</span></div>
+  <div class="links"><a class="primary" href="https://authweave-vc1r.onrender.com/" target="_blank" rel="noopener noreferrer">Open platform ↗</a><a href="https://github.com/sanjanakm31/authweave-identity-investigation" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
 </article>
 <article class="project-card" data-category="AI & data"><div class="tile-head"><span class="tile-icon" aria-hidden="true">✓</span><div class="project-kicker">Retrieval evaluation</div></div><h3><a href="projects/policygate/">PolicyGate</a></h3><p>Compares an extractive reader with an LLM on the same date-filtered policies. The LLM passed 7 of 8 challenge cases, but one critical citation error blocked release.</p><div class="tools"><span>Python</span><span>RAG</span><span>Ollama</span><span>TF-IDF</span></div><div class="links"><a class="primary" href="projects/policygate/llm-review.html" aria-label="Open LLM evaluation dashboard for PolicyGate">Open LLM dashboard ↗</a><a href="projects/policygate/">Case study</a></div></article>
 <article class="project-card" data-category="AI & data"><div class="tile-head"><span class="tile-icon" aria-hidden="true">Δ</span><div class="project-kicker">Data engineering</div></div><h3><a href="projects/variancetrail/">VarianceTrail</a></h3><p>Rebuilds weekly sales totals from transaction records. A late return and a corrected sale explain a ₹3,000 change to a previously published total.</p><div class="tools"><span>Python</span><span>PostgreSQL</span><span>dbt</span><span>DuckDB</span></div><div class="links"><a class="primary" href="projects/variancetrail/report.html" aria-label="Open dashboard for VarianceTrail">Open dashboard ↗</a><a href="projects/variancetrail/">Case study</a></div></article><article class="project-card" data-category="AI & data"><div class="tile-head"><span class="tile-icon" aria-hidden="true">≋</span><div class="project-kicker">Inference scheduling</div></div><h3><a href="projects/queueshift/overview.html">QueueShift</a></h3><p>Replays the same 42 simulated requests under three scheduling policies. Giving chat priority reduced its p95 time to first token from 5.04 s to 1.48 s and delayed batch completion by 1.94 s.</p><div class="tools"><span>Python</span><span>SQLite</span><span>Simulation</span></div><div class="links"><a class="primary" href="projects/queueshift/" aria-label="Open dashboard for QueueShift">Open dashboard ↗</a><a href="https://github.com/sanjanakm31/QueueShift">Source code</a></div></article>
