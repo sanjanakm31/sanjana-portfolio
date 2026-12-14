@@ -277,7 +277,12 @@
 }
 #projects .kavren-copy{display:flex;flex-direction:column;align-items:flex-start;gap:12px;position:relative;z-index:1;min-width:0}
 #projects .kavren-card .project-top{width:100%;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-#projects .kavren-mark{background:#b9efd9;color:#163b35;font:850 22px/1 var(--sans);letter-spacing:-.08em;box-shadow:inset 0 0 0 1px #ffffff75}
+#projects .kavren-card img.kavren-mark{
+  width:185px;height:44px;max-width:min(185px,62vw);flex:0 0 auto;
+  display:block;object-fit:contain;object-position:left center;
+  padding:3px 8px;border-radius:8px;background:#fbfdfb;
+  box-shadow:0 3px 12px #061d1930;
+}
 #projects .kavren-live{color:#a9ecd2;border-color:#91d8bd70}
 #projects .kavren-live i{background:#75e0b5;box-shadow:0 0 0 3px #75e0b522}
 #projects .kavren-card .project-kicker{color:#a9ecd2!important;margin:2px 0 0!important;font-size:.67rem;line-height:1.35;letter-spacing:.1em;text-transform:uppercase}
@@ -343,7 +348,7 @@
     <section class="wrap" id="projects"><div class="row"><h2>Featured <em>projects.</em></h2></div><div class="studio-grid"><article class="project-card kavren-card" data-category="AI &amp; data">
   <div class="kavren-copy">
     <div class="project-top">
-      <span class="project-mark kavren-mark" aria-label="KAVREN mark">K</span>
+      <img class="project-mark kavren-mark" src="https://raw.githubusercontent.com/sanjanakm31/kavren-market-intelligence/main/app/static/brand/kavren-logo.png" alt="KAVREN — Market Intelligence. Smarter Decisions." width="185" height="44" loading="lazy">
       <span class="project-live kavren-live"><i></i> LIVE DEMO</span>
     </div>
     <div class="project-kicker">Agricultural market intelligence · Data engineering</div>
