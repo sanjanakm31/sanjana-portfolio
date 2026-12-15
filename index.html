@@ -315,13 +315,74 @@
 }
 </style>
 
+
+<style>
+#projects .studio-grid > .nirantara-card {
+  grid-column: 1 / -1 !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 46px);
+  padding: clamp(22px, 3.5vw, 38px);
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+#projects .nirantara-copy { display: grid; gap: 11px; min-width: 0; }
+#projects .nirantara-preview { height: 210px; min-height: 0; max-height: none; }
+#projects .nirantara-preview .preview-ticket { padding: 7px 10px; }
+#projects .nirantara-preview .preview-ticket small { font-size: .6rem; }
+#projects .nirantara-preview .preview-ticket b { font-size: .8rem; }
+#projects .nirantara-preview .preview-ticket span { font-size: .68rem; }
+#projects .studio-grid > .kavren-card {
+  grid-column: auto !important;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: space-between;
+  gap: 16px;
+  padding: 22px;
+}
+#projects .studio-grid > .authweave-card { height: auto; min-height: 0; max-height: none; }
+#projects .nirantara-card p, #projects .authweave-card p {
+  display: block;
+  min-height: 0;
+  max-height: none;
+}
+#projects .project-actions { flex-wrap: wrap; }
+#projects .nirantara-card .tools, #projects .authweave-card .tools { min-height: 0; }
+#projects .authweave-card .authweave-graph {
+  flex: 1 0 120px;
+  max-height: none;
+}
+#projects .authweave-graph svg { height: auto; max-height: 125px; }
+#projects .studio-grid > .authweave-card {
+  background: linear-gradient(145deg, #17263e, #233b5f) !important;
+  border-color: #3c5378 !important;
+}
+#projects .authweave-card .project-kicker, #projects .authweave-live { color: #b9d6ff !important; }
+#projects .authweave-card p { color: #d0dbea !important; }
+#projects .authweave-mark, #projects .authweave-card .tools span { background: #30476d; border-color: #57729c; color: #e8f0ff; }
+#projects .authweave-card .project-actions a { color: #e8f0ff; border-color: #7892bb; }
+#projects .authweave-card .project-actions a.primary { background: #b9d6ff; border-color: #b9d6ff; color: #17263e; }
+#projects .authweave-graph { background: #14243b; border-color: #4d668e; }
+#projects .authweave-graph svg path { stroke: #91b8f2; }
+#projects .authweave-graph svg circle { fill: #a7c9ff; stroke: #14243b; }
+#projects .authweave-graph svg circle:nth-of-type(3) { fill: #e1eeff; stroke: #91b8f2; }
+#projects .authweave-graph-caption, #projects .authweave-graph-caption b { color: #b9d6ff; }
+@media (max-width: 760px) {
+  #projects .studio-grid > .nirantara-card { grid-template-columns: minmax(0, 1fr); }
+  #projects .nirantara-preview { height: 135px; }
+}
+@media (max-width: 380px) {
+  #projects .kavren-card img.kavren-mark { width: 145px; }
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap topbar">
     <a class="brand" href="#top" aria-label="Sanjana K M home">S<span>.</span> K M</a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#about">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a>
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a>
       <a class="nav-cta" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -330,7 +391,7 @@
       <div>
         <div class="eyebrow">Software engineering portfolio</div>
         <h1>Sanjana<span class="h1-last">K M.</span></h1>
-        <p class="hero-copy"><strong>Information Technology student at MIT Manipal.</strong> I build and test software for problems like syncing offline inspections, finding the right policy, and tracing changes in sales data. At IntProSec, I worked on Windows endpoint detection. <a href="#about">Read about my internship →</a></p>
+        <p class="hero-copy"><strong>Information Technology student at MIT Manipal.</strong> I build software for field teams, data analysts, and security investigators, with a focus on reliable APIs and workflows people can verify.</p>
         <div class="hero-actions">
           <a class="btn btn-dark" href="#projects">Explore my work <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn btn-line" href="https://www.linkedin.com/in/sanjanakm31/" target="_blank" rel="noopener noreferrer">Say hello <span aria-hidden="true">↗</span></a>
@@ -345,7 +406,26 @@
     </div>
     
     
-    <section class="wrap" id="projects"><div class="row"><h2>Featured <em>projects.</em></h2></div><div class="studio-grid"><article class="project-card kavren-card" data-category="AI &amp; data">
+    <section class="wrap" id="projects"><div class="row"><h2>Featured <em>projects.</em></h2></div><div class="studio-grid"><article class="project-card nirantara-card" data-category="Web">
+  <div class="nirantara-copy">
+    <div class="project-top">
+      <span class="project-mark nirantara-mark" aria-label="NIRANTARA logo">
+        <img src="https://raw.githubusercontent.com/sanjanakm31/Nirantara/main/static/logo-mark.svg" alt="" width="42" height="42">
+      </span>
+      <span class="project-live nirantara-live"><i></i> LIVE DEMO</span>
+    </div>
+    <div class="project-kicker">Offline-aware field operations</div>
+    <h3><a href="projects/nirantara.html">NIRANTARA</a></h3>
+    <p>Technicians can save an incident offline and sync it when they reconnect. Dispatchers can review incoming reports, prioritize critical incidents, and assign work from a map and queue.</p>
+    <div class="tools"><span>FastAPI · Python</span><span>PostgreSQL · PostGIS</span><span>PWA · IndexedDB</span><span>MapLibre</span></div>
+    <div class="links project-actions"><a class="primary" href="https://nirantara-portfolio.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/sanjanakm31/Nirantara" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="projects/nirantara.html">Case study ↗</a></div>
+  </div>
+  <div class="nirantara-preview project-preview" aria-hidden="true">
+    <div class="preview-sidebar"><b>NR</b><span></span><span></span><span></span><span></span></div>
+    <div class="preview-map"><div class="map-road road-a"></div><div class="map-road road-b"></div><div class="map-road road-c"></div><i class="pin pin-one"></i><i class="pin pin-two"></i><i class="pin pin-three"></i><div class="preview-ticket"><small>INCIDENT · NR-204</small><b>Water line inspection</b><span>Assigned · Field team</span></div></div>
+  </div>
+</article>
+<article class="project-card kavren-card" data-category="AI &amp; data">
   <div class="kavren-copy">
     <div class="project-top">
       <img class="project-mark kavren-mark" src="https://raw.githubusercontent.com/sanjanakm31/kavren-market-intelligence/main/app/static/brand/kavren-logo.png" alt="KAVREN — Market Intelligence. Smarter Decisions." width="185" height="44" loading="lazy">
@@ -353,7 +433,7 @@
     </div>
     <div class="project-kicker">Agricultural market intelligence · Data engineering</div>
     <h3><a href="projects/kavren.html">KAVREN</a></h3>
-    <p>A Karnataka-first wholesale market intelligence workspace for validating market-data imports, comparing mandi prices and arrivals, surfacing explainable anomalies, and evaluating short-horizon forecasts against a naive baseline.</p>
+    <p>Validates market-data imports, compares mandi prices and arrivals, and tests forecasts against the latest observed price. The public dashboard uses simulated Karnataka market data.</p>
     <div class="tools">
       <span>FastAPI · Python</span><span>PostgreSQL · SQLAlchemy</span><span>scikit-learn</span><span>Alembic</span><span>Docker · Render</span>
     </div>
@@ -380,31 +460,14 @@
     <div class="kavren-data-note">Illustrative interface preview · synthetic market observations</div>
   </div>
 </article>
-<article class="project-card nirantara-card" data-category="Web">
-  <div class="project-top">
-    <span class="project-mark nirantara-mark" aria-label="NIRANTARA logo">
-      <img src="https://raw.githubusercontent.com/sanjanakm31/Nirantara/main/static/logo-mark.svg" alt="" width="42" height="42">
-    </span>
-    <span class="project-live nirantara-live"><i></i> LIVE DEMO</span>
-  </div>
-  <div class="project-kicker">Offline-aware field operations</div>
-  <h3><a href="projects/nirantara.html">NIRANTARA</a></h3>
-  <p>Maps infrastructure incidents and QR-linked assets for field teams, combining role-based dispatch workflows, photo evidence and offline-first technician reporting.</p>
-  <div class="nirantara-preview project-preview" aria-hidden="true">
-    <div class="preview-sidebar"><b>NR</b><span></span><span></span><span></span><span></span></div>
-    <div class="preview-map"><div class="map-road road-a"></div><div class="map-road road-b"></div><div class="map-road road-c"></div><i class="pin pin-one"></i><i class="pin pin-two"></i><i class="pin pin-three"></i><div class="preview-ticket"><small>INCIDENT · NR-204</small><b>Water line inspection</b><span>Assigned · Field team</span></div></div>
-  </div>
-  <div class="tools"><span>FastAPI · Python</span><span>PostgreSQL · PostGIS</span><span>Supabase Storage</span><span>PWA · IndexedDB</span><span>MapLibre</span></div>
-  <div class="links project-actions"><a class="primary" href="https://nirantara-portfolio.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/sanjanakm31/Nirantara" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
-</article>
 <article class="project-card authweave-card" data-category="Security">
   <div class="project-top">
     <span class="project-mark authweave-mark" aria-hidden="true">AW</span>
     <span class="project-live authweave-live"><i></i> LIVE DEMO</span>
   </div>
   <div class="project-kicker">Identity threat investigation</div>
-  <h3><a href="https://authweave-vc1r.onrender.com/" target="_blank" rel="noopener noreferrer">AuthWeave</a></h3>
-  <p>Correlates Windows authentication and directory events into ATT&amp;CK-mapped attack leads, with graph-based investigations, case workflows and integrity-checked evidence exports.</p>
+  <h3><a href="projects/authweave.html">AuthWeave</a></h3>
+  <p>Correlates Windows identity events into investigation leads. Analysts can trace findings in the graph and timeline back to source events, with distinct labels for failed and successful logons.</p>
   <div class="authweave-graph project-preview" aria-hidden="true">
     <svg viewBox="0 0 360 78" role="presentation" focusable="false">
       <path d="M24 41 L103 18 L176 43 L249 17 L336 40 M103 18 L176 67 L249 17 M176 43 L249 60 L336 40" />
@@ -414,12 +477,16 @@
     <span class="authweave-graph-caption">EVENTS <b>→</b> CORRELATION <b>→</b> CASE</span>
   </div>
   <div class="tools"><span>FastAPI · Python</span><span>React · TypeScript</span><span>PostgreSQL</span><span>NetworkX · Cytoscape</span><span>SHA-256 · HMAC</span></div>
-  <div class="links project-actions"><a class="primary" href="https://authweave-vc1r.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/sanjanakm31/authweave-identity-investigation" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <div class="links project-actions"><a class="primary" href="https://authweave-vc1r.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/sanjanakm31/authweave-identity-investigation" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="projects/authweave.html">Case study ↗</a></div>
 </article>
 <article class="project-card" data-category="AI & data"><div class="tile-head"><span class="tile-icon" aria-hidden="true">✓</span><div class="project-kicker">Retrieval evaluation</div></div><h3><a href="projects/policygate/">PolicyGate</a></h3><p>Compares an extractive reader with an LLM on the same date-filtered policies. The LLM passed 7 of 8 challenge cases, but one critical citation error blocked release.</p><div class="tools"><span>Python</span><span>RAG</span><span>Ollama</span><span>TF-IDF</span></div><div class="links"><a class="primary" href="projects/policygate/llm-review.html" aria-label="Open LLM evaluation dashboard for PolicyGate">Open LLM dashboard ↗</a><a href="projects/policygate/">Case study</a></div></article>
 <article class="project-card" data-category="AI & data"><div class="tile-head"><span class="tile-icon" aria-hidden="true">Δ</span><div class="project-kicker">Data engineering</div></div><h3><a href="projects/variancetrail/">VarianceTrail</a></h3><p>Rebuilds weekly sales totals from transaction records. A late return and a corrected sale explain a ₹3,000 change to a previously published total.</p><div class="tools"><span>Python</span><span>PostgreSQL</span><span>dbt</span><span>DuckDB</span></div><div class="links"><a class="primary" href="projects/variancetrail/report.html" aria-label="Open dashboard for VarianceTrail">Open dashboard ↗</a><a href="projects/variancetrail/">Case study</a></div></article><article class="project-card" data-category="AI & data"><div class="tile-head"><span class="tile-icon" aria-hidden="true">≋</span><div class="project-kicker">Inference scheduling</div></div><h3><a href="projects/queueshift/overview.html">QueueShift</a></h3><p>Replays the same 42 simulated requests under three scheduling policies. Giving chat priority reduced its p95 time to first token from 5.04 s to 1.48 s and delayed batch completion by 1.94 s.</p><div class="tools"><span>Python</span><span>SQLite</span><span>Simulation</span></div><div class="links"><a class="primary" href="projects/queueshift/" aria-label="Open dashboard for QueueShift">Open dashboard ↗</a><a href="https://github.com/sanjanakm31/QueueShift">Source code</a></div></article>
 <article class="project-card" data-category="Security"><div class="tile-head"><span class="tile-icon" aria-hidden="true">◇</span><div class="project-kicker">Security</div></div><h3><a href="projects/waterguard/">WaterGuard</a></h3><p>Validates Modbus TCP commands in a simulated water-control network. The gateway checks message authenticity, freshness and register limits, then records its decision as encrypted evidence.</p><div class="tools"><span>Python</span><span>FastAPI</span><span>Modbus TCP</span></div><div class="links"><a class="primary" href="projects/waterguard/" aria-label="Explore workflow for WaterGuard">Explore workflow →</a><a href="https://github.com/sanjanakm31/WaterGuard">Source code</a></div></article>
-<article class="project-card" data-category="AI & data"><div class="tile-head"><span class="tile-icon" aria-hidden="true">⌕</span><div class="project-kicker">Information retrieval</div></div><h3><a href="projects/rolelens/overview.html">RoleLens</a></h3><p>Ranks seven sample internship profiles against a resume using skill coverage and text similarity. Each matched requirement shows the supporting resume excerpt.</p><div class="tools"><span>Python</span><span>FastAPI</span><span>scikit-learn</span></div><div class="links"><a class="primary" href="projects/rolelens/index.html" aria-label="Open dashboard for RoleLens">Open dashboard ↗</a><a href="https://github.com/sanjanakm31/RoleLens">Source code</a></div></article></div></section><section class="wrap about" id="about"><div><p class="section-kicker">Experience</p><h2>Endpoint security<br><em>engineering.</em></h2></div><div><p class="about-text"><strong>Cybersecurity Intern · IntProSec</strong><br>Nov 2025 – May 2026</p><p class="about-text">On <strong>Hey-I-Protect EDR</strong>, I integrated Windows kernel and user-mode telemetry into the agent’s detection pipeline. I also built ASP.NET Core endpoints that exposed detection verdicts to the security operations dashboard.</p><a class="source" href="projects/edr/">View EDR project →</a></div></section><section class="wrap collection" id="other-projects"><h2>Other projects</h2><ul>
+<article class="project-card" data-category="AI & data"><div class="tile-head"><span class="tile-icon" aria-hidden="true">⌕</span><div class="project-kicker">Information retrieval</div></div><h3><a href="projects/rolelens/overview.html">RoleLens</a></h3><p>Ranks seven sample internship profiles against a resume using skill coverage and text similarity. Each matched requirement shows the supporting resume excerpt.</p><div class="tools"><span>Python</span><span>FastAPI</span><span>scikit-learn</span></div><div class="links"><a class="primary" href="projects/rolelens/index.html" aria-label="Open dashboard for RoleLens">Open dashboard ↗</a><a href="https://github.com/sanjanakm31/RoleLens">Source code</a></div></article></div></section><section class="wrap about" id="about" aria-labelledby="about-title">
+  <div><h2 id="about-title">About <em>me.</em></h2></div>
+  <div><p class="about-text">I study Information Technology at MIT Manipal and build backend and full-stack applications. I’m interested in what happens when connectivity drops, source data arrives late, or someone needs to trace a decision back to the original record.</p><p class="about-text"><strong>Cybersecurity Intern · IntProSec</strong><br>Nov 2025 – May 2026</p><p class="about-text">On <strong>Hey-I-Protect EDR</strong>, I integrated Windows kernel and user-mode telemetry into the agent’s detection pipeline. I also built ASP.NET Core endpoints that exposed detection verdicts to the security operations dashboard.</p><a class="source" href="projects/edr/">View EDR project →</a></div>
+</section>
+<section class="wrap collection" id="other-projects"><h2>Other projects</h2><ul>
 
 
 <li><div><h3><a href="projects/navigation/">Multi-Map Navigation</a></h3><p>ROS · Python</p></div><a class="source" href="https://github.com/sanjanakm31/multi_map_navigation" aria-label="View code for Multi-Map Navigation">View code ↗</a></li>
@@ -429,15 +496,8 @@
 <li><div><h3><a href="projects/restaurant/">Restaurant Website</a></h3><p>PHP · MySQL · JavaScript · Ajax</p></div><a class="source" href="https://github.com/sanjanakm31/restaurant-website" aria-label="View code for Restaurant Website">View code ↗</a></li></ul></section>
     <section class="wrap skills" id="skills">
       <div><p class="section-kicker">Tools &amp; technologies</p><h2>Technical skills.</h2></div>
-      <div class="skill-groups"><div class="skill-box"><h3>Languages &amp; web</h3><p>Python, C#, SQL, JavaScript and PHP. Web applications with React, HTML and CSS.</p></div><div class="skill-box"><h3>Backend &amp; offline systems</h3><p>ASP.NET Core, FastAPI and Django REST Framework. REST APIs, PostgreSQL transactions, IndexedDB outboxes and service workers.</p></div><div class="skill-box"><h3>Data engineering</h3><p>PostgreSQL, SQLite, MySQL, DuckDB, dbt and Parquet. Sales reconciliation, event deduplication and source-record tracing.</p></div><div class="skill-box"><h3>Search &amp; evaluation</h3><p>TF-IDF and truncated SVD with scikit-learn. Local LLM integration with Ollama, date-aware retrieval-augmented generation, citation validation and release-gate evaluation.</p></div><div class="skill-box"><h3>Systems &amp; security</h3><p>Windows endpoint telemetry with ETW and WMI. Modbus TCP, HMAC-SHA256 and AES-GCM in a simulated control network. Linux and ROS for robot navigation.</p></div><div class="skill-box"><h3>Testing &amp; delivery</h3><p>unittest, pytest, Playwright and k6. Git, GitHub Actions, Docker Compose and DbUp migrations. Application hosting on Render with PostgreSQL on Neon.</p></div></div></section>
-    <section class="wrap collection" id="next-extensions">
-  <h2>Planned extensions</h2>
-  <ul>
-    <li><div><h3><a href="projects/variancetrail/">AWS ingestion · VarianceTrail</a></h3><p>S3, Lambda, IAM and CloudWatch</p></div></li>
-    <li><div><h3><a href="projects/policygate/">Agentic policy review · PolicyGate</a></h3><p>Tool selection, bounded execution and trace evaluation</p></div></li>
-  </ul>
-</section>
-<section class="contact" id="contact"><div class="wrap contact-inner"><div><p class="section-kicker" style="color:#dce0ff">Say hello</p><h2>Let’s <em>connect.</em></h2><p>I’m open to software engineering internships across application development, search, data, testing and security. You can reach me on LinkedIn.</p></div><div class="contact-links"><a class="contact-link" href="https://www.linkedin.com/in/sanjanakm31/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="contact-link secondary" href="https://github.com/sanjanakm31" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></section>
+      <div class="skill-groups"><div class="skill-box"><h3>Languages &amp; web</h3><p>Python, C#, SQL, TypeScript, JavaScript and PHP. Web applications with React, HTML and CSS.</p></div><div class="skill-box"><h3>Backend &amp; offline systems</h3><p>ASP.NET Core, FastAPI and Django REST Framework. REST APIs, PostgreSQL transactions, IndexedDB outboxes and service workers.</p></div><div class="skill-box"><h3>Data engineering</h3><p>PostgreSQL, SQLite, MySQL, DuckDB, dbt and Parquet. CSV validation, data provenance, sales reconciliation and time-series evaluation.</p></div><div class="skill-box"><h3>Search &amp; evaluation</h3><p>TF-IDF and truncated SVD with scikit-learn. Local LLM integration with Ollama, date-aware retrieval-augmented generation, citation validation and release-gate evaluation.</p></div><div class="skill-box"><h3>Systems &amp; security</h3><p>Windows endpoint telemetry with ETW and WMI. Modbus TCP, HMAC-SHA256 and AES-GCM in a simulated control network. Linux and ROS for robot navigation.</p></div><div class="skill-box"><h3>Testing &amp; delivery</h3><p>unittest, pytest, Playwright and k6. Git, GitHub Actions, Docker Compose and DbUp migrations. Application hosting on Render with PostgreSQL on Neon.</p></div></div></section>
+<section class="contact" id="contact"><div class="wrap contact-inner"><div><p class="section-kicker" style="color:#dce0ff">Say hello</p><h2>Let’s <em>connect.</em></h2><p>I’m open to software engineering internships in backend and full-stack development, data engineering, and security engineering. You can reach me on LinkedIn.</p></div><div class="contact-links"><a class="contact-link" href="https://www.linkedin.com/in/sanjanakm31/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="contact-link secondary" href="https://github.com/sanjanakm31" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></section>
   </main>
   <footer class="wrap footer"><span>© <span id="year">2026</span> Sanjana K M</span><a href="#top">Back to top ↑</a></footer>
   <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
