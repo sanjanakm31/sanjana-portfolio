@@ -27,7 +27,7 @@
   <main class="wrap">
     <section class="hero" style="padding-top:clamp(28px,5vw,58px)">
       <div>
-        <div class="eyebrow">FLAGSHIP PROJECT · DATA ENGINEERING & MARKET INTELLIGENCE</div>
+        <div class="eyebrow">DATA ENGINEERING &amp; MARKET INTELLIGENCE</div>
         <h1>KAVREN<span style="color:#a9ebd3">.</span></h1>
         <p>A Karnataka-first, India-expandable wholesale market intelligence workspace. KAVREN brings market observations together, compares mandi-level prices and arrivals, identifies unusual movements, and evaluates short-horizon price estimates with a measurable baseline.</p>
         <div class="actions"><a class="button primary" href="https://kavren-market-intelligence-cnkg.onrender.com/" target="_blank" rel="noopener noreferrer">Open live application ↗</a><a class="button" href="https://github.com/sanjanakm31/kavren-market-intelligence" target="_blank" rel="noopener noreferrer">View source ↗</a><a class="button" href="https://kavren-market-intelligence-cnkg.onrender.com/docs" target="_blank" rel="noopener noreferrer">API docs ↗</a></div>
@@ -64,12 +64,12 @@
     <section>
       <div class="section-head"><div><div class="kicker">03 / ENGINEERING</div><h2>What the system actually does.</h2></div><p>Each analytical feature is tied to an explicit method and caveat. The project emphasizes inspectable data handling and reproducible evaluation instead of presenting unexplained scores or guaranteed price predictions.</p></div>
       <div class="details">
-        <article class="detail"><h3>Data engineering pipeline</h3><ul><li>Header normalization and field mapping for CSV imports.</li><li>Date and numeric validation with rejected-row reporting.</li><li>Bounded-batch upserts on a natural key to make repeat imports idempotent.</li><li>Ingestion run records for imported, updated and rejected row counts.</li></ul></article>
+        <article class="detail"><h3>Data engineering pipeline</h3><ul><li>Header normalization and field mapping for CSV imports.</li><li>Date and numeric validation with rejected-row reporting.</li><li>Bounded-batch upserts on a natural key to make repeat imports idempotent.</li><li>Ingestion run records for imported, updated and rejected row counts.</li><li>Source labels and filters distinguish imported, simulated, and mixed results.</li></ul></article>
         <article class="detail"><h3>Market analytics</h3><ul><li>Historical daily price and arrival aggregation.</li><li>Latest available quote per market with visible reporting dates.</li><li>Commodity and state filtering across the shared market workspace.</li><li>Market summary and comparison endpoints.</li></ul></article>
         <article class="detail"><h3>Anomaly detection</h3><ul><li>Per-market trailing history using prior observations only.</li><li>Median and median absolute deviation (MAD) for robust deviation scoring.</li><li>Price percentage guardrail and arrival-vs-history checks.</li><li>Signals are statistical flags, not proof of manipulation or causation.</li></ul></article>
-        <article class="detail"><h3>Forecast evaluation</h3><ul><li>Lagged-price and calendar features in a Ridge regression pipeline.</li><li>Chronological holdout to avoid random time-series leakage.</li><li>MAE and WAPE reporting against a naive last-observation baseline.</li><li>Forecasts remain experimental and may not beat the baseline.</li></ul></article>
+        <article class="detail"><h3>Forecast evaluation</h3><ul><li>Lagged-price and calendar features in a Ridge regression pipeline.</li><li>Chronological holdout over the selected calendar-day horizon, with recursive predictions that use earlier predictions for later forecast steps.</li><li>MAE and WAPE reporting against a naive last-observation baseline.</li><li>Forecasts remain experimental and may not beat the baseline.</li></ul></article>
         <article class="detail"><h3>Account and session security</h3><ul><li>PBKDF2-HMAC-SHA256 password hashing.</li><li>Cryptographically random opaque session tokens; only token digests are stored.</li><li>HTTP-only, SameSite=Lax cookies, Secure in production over HTTPS.</li><li>Authenticated market and ingestion endpoints.</li></ul></article>
-        <article class="detail"><h3>Deployment and quality</h3><ul><li>Docker image and startup migration script.</li><li>Alembic schema revisions for market data and account/session tables.</li><li>PostgreSQL in deployment; SQLite supported for local development.</li><li>Automated tests, CI workflow and readiness health check.</li></ul></article>
+        <article class="detail"><h3>Deployment and quality</h3><ul><li>Docker image and startup migration script.</li><li>Alembic schema revisions for market data and account/session tables.</li><li>PostgreSQL in deployment; SQLite supported for local development.</li><li>Readiness health check and an <a href="https://github.com/sanjanakm31/kavren-market-intelligence/actions/runs/49493740350" target="_blank" rel="noopener">automated test run</a>.</li></ul></article>
       </div>
     </section>
 
@@ -79,8 +79,8 @@
     </section>
 
     <section>
-      <div class="section-head"><div><div class="kicker">05 / DATA HONESTY</div><h2>Clear boundaries matter.</h2></div><p>The project is designed to accept verified official market exports, but its bundled dataset is a deterministic demonstration fixture. The portfolio demo must not be mistaken for a live market feed.</p></div>
-      <div class="note"><strong>Current live demo uses synthetic market data.</strong>The seeded workspace contains six demo commodities (Tomato, Onion, Potato, Turmeric, Maize and Coconut) and eight illustrative Karnataka market labels. The seeded market labels and numeric observations are synthetic. The optional Data.gov.in adapter is disabled unless configured. Import a verified AGMARKNET/Open Government Data export before using the figures for real purchasing or selling decisions. Accounts are individual, while market observations and ingestion history are shared across signed-in users; email verification and self-service password reset are not included.</div>
+      <div class="section-head"><div><div class="kicker">05 / PUBLIC DEMO</div><h2>Explore the sample dashboard.</h2></div><p>Choose “Explore sample dashboard” on the live site to open a read-only view of simulated Karnataka market observations. Try a price comparison, inspect a flagged movement, or switch forecast horizons to compare the model with the baseline.</p></div>
+      <div class="note"><strong>Demo data and evaluation scope.</strong> The public workspace uses simulated market records and is isolated from signed-in imports. Forecast scores in the sample dashboard measure performance on that dataset. The ingestion workflow supports validated official CSV exports, and the optional Data.gov.in adapter requires configuration.</div>
     </section>
     <footer class="end"><span>© 2026 Sanjana K M · KAVREN project case study</span><a href="../index.html#projects">Back to portfolio ↑</a></footer>
   </main>

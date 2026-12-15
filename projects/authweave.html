@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AuthWeave case study by Sanjana K M, covering Windows identity-event correlation, source-event tracing, and evidence integrity.">
+  <title>AuthWeave · Sanjana K M</title>
+  <link rel="stylesheet" href="overview.css">
+</head>
+<body>
+  <nav class="wrap" aria-label="Project navigation"><a href="../index.html#projects">← Back to portfolio</a></nav>
+  <main class="wrap">
+    <section class="project-hero">
+      <p class="kicker">Identity investigation · Security engineering</p>
+      <h1>AuthWeave</h1>
+      <p>AuthWeave brings Windows authentication and directory events into one investigation workspace. An analyst can move from a correlated finding to the graph, timeline, and underlying event records that support it.</p>
+      <div class="actions">
+        <a class="action primary" href="https://authweave-vc1r.onrender.com/">Open live demo ↗</a>
+        <a class="action" href="https://github.com/sanjanakm31/authweave-identity-investigation">View source ↗</a>
+        <a class="action" href="https://authweave-vc1r.onrender.com/demo/authweave-walkthrough.mp4">Watch walkthrough ↗</a>
+      </div>
+    </section>
+
+    <section class="panel detail">
+      <h2>Explore a finding</h2>
+      <p>Choose “Explore public demo” on the live site. The read-only workspace uses synthetic data. Open a finding, inspect the related entities and timeline, then follow the source-event links to see what the original records show.</p>
+    </section>
+
+    <section class="panel detail">
+      <h2>Engineering decisions</h2>
+      <ul>
+        <li><strong>Preserve authentication outcomes.</strong> Successful and failed logons have distinct labels so investigators can tell whether an account signed in or only attempted to.</li>
+        <li><strong>Keep findings traceable.</strong> Findings, graph relationships, and timeline entries link to the source events for follow-up.</li>
+        <li><strong>Make exported evidence verifiable.</strong> The signed-in case workflow exports evidence with an integrity manifest that can be checked after export.</li>
+      </ul>
+    </section>
+
+    <section class="panel detail">
+      <h2>Technology and verification</h2>
+      <p>FastAPI and PostgreSQL handle ingestion and case records. React, TypeScript, and Cytoscape.js power the investigation interface. The demo is hosted on Render.</p>
+      <a href="https://github.com/sanjanakm31/authweave-identity-investigation/actions/runs/49305469652">View automated test run ↗</a>
+    </section>
+  </main>
+</body>
+</html>
