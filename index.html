@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2ed">
-  <meta name="description" content="Sanjana K M — Information Technology student at MIT Manipal building backend services, search tools and offline applications.">
+  <meta name="description" content="Sanjana K M is an Information Technology student at MIT Manipal building full-stack applications, data pipelines, and security investigation tools.">
   <title>Sanjana K M — Portfolio</title>
   <style>
     :root{--paper:#f5f2ed;--paper-2:#ebe7df;--ink:#17191c;--muted:#656970;--line:#dcd7ce;--blue:#5363df;--blue-dark:#3848c2;--lav:#e4e6ff;--lime:#e9f177;--white:#fffefa;--shadow:0 24px 70px rgba(23,25,28,.09);--radius:24px;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
@@ -375,6 +375,9 @@
 @media (max-width: 380px) {
   #projects .kavren-card img.kavren-mark { width: 145px; }
 }
+.about-role { margin: 30px 0 4px; font-size: 1.03rem; line-height: 1.35; }
+.about-dates { margin: 0 0 10px; color: var(--muted); font-size: .84rem; }
+#about .about-text .source { font-size: inherit; }
 </style>
 </head>
 <body>
@@ -391,7 +394,7 @@
       <div>
         <div class="eyebrow">Software engineering portfolio</div>
         <h1>Sanjana<span class="h1-last">K M.</span></h1>
-        <p class="hero-copy"><strong>Information Technology student at MIT Manipal.</strong> I build software for field teams, data analysts, and security investigators, with a focus on reliable APIs and workflows people can verify.</p>
+        <p class="hero-copy"><strong>Information Technology student at MIT Manipal.</strong> I build and deploy full-stack applications with Python, FastAPI, PostgreSQL, and React. My projects span offline field reporting, market analytics, and identity security.</p>
         <div class="hero-actions">
           <a class="btn btn-dark" href="#projects">Explore my work <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn btn-line" href="https://www.linkedin.com/in/sanjanakm31/" target="_blank" rel="noopener noreferrer">Say hello <span aria-hidden="true">↗</span></a>
@@ -484,7 +487,14 @@
 <article class="project-card" data-category="Security"><div class="tile-head"><span class="tile-icon" aria-hidden="true">◇</span><div class="project-kicker">Security</div></div><h3><a href="projects/waterguard/">WaterGuard</a></h3><p>Validates Modbus TCP commands in a simulated water-control network. The gateway checks message authenticity, freshness and register limits, then records its decision as encrypted evidence.</p><div class="tools"><span>Python</span><span>FastAPI</span><span>Modbus TCP</span></div><div class="links"><a class="primary" href="projects/waterguard/" aria-label="Explore workflow for WaterGuard">Explore workflow →</a><a href="https://github.com/sanjanakm31/WaterGuard">Source code</a></div></article>
 <article class="project-card" data-category="AI & data"><div class="tile-head"><span class="tile-icon" aria-hidden="true">⌕</span><div class="project-kicker">Information retrieval</div></div><h3><a href="projects/rolelens/overview.html">RoleLens</a></h3><p>Ranks seven sample internship profiles against a resume using skill coverage and text similarity. Each matched requirement shows the supporting resume excerpt.</p><div class="tools"><span>Python</span><span>FastAPI</span><span>scikit-learn</span></div><div class="links"><a class="primary" href="projects/rolelens/index.html" aria-label="Open dashboard for RoleLens">Open dashboard ↗</a><a href="https://github.com/sanjanakm31/RoleLens">Source code</a></div></article></div></section><section class="wrap about" id="about" aria-labelledby="about-title">
   <div><h2 id="about-title">About <em>me.</em></h2></div>
-  <div><p class="about-text">I study Information Technology at MIT Manipal and build backend and full-stack applications. I’m interested in what happens when connectivity drops, source data arrives late, or someone needs to trace a decision back to the original record.</p><p class="about-text"><strong>Cybersecurity Intern · IntProSec</strong><br>Nov 2025 – May 2026</p><p class="about-text">On <strong>Hey-I-Protect EDR</strong>, I integrated Windows kernel and user-mode telemetry into the agent’s detection pipeline. I also built ASP.NET Core endpoints that exposed detection verdicts to the security operations dashboard.</p><a class="source" href="projects/edr/">View EDR project →</a></div>
+  <div>
+    <p class="about-text">I’m interested in backend and full-stack engineering, especially applications that need to work through unreliable connectivity or help people make decisions from incomplete data. I work across API design, database modeling, frontend development, automated testing, and deployment.</p>
+    <p class="about-text">With <a class="source" href="projects/nirantara.html">Nirantara</a>, I built an offline reporting workflow that syncs field incidents when connectivity returns. In <a class="source" href="projects/kavren.html">Kavren</a>, I built a market-data ingestion pipeline and evaluated price forecasts against a baseline. In <a class="source" href="projects/authweave.html">AuthWeave</a>, I built an investigation interface that links findings back to the original Windows events.</p>
+    <h3 class="about-role">Cybersecurity Intern · IntProSec</h3>
+    <p class="about-dates"><time datetime="2025-11">Nov 2025</time> – <time datetime="2026-05">May 2026</time></p>
+    <p class="about-text">On <strong>Hey-I-Protect EDR</strong>, I integrated Windows kernel and user-mode telemetry into the detection pipeline and built ASP.NET Core endpoints that surfaced detection verdicts in the security operations dashboard.</p>
+    <a class="source" href="projects/edr/">View EDR project →</a>
+  </div>
 </section>
 <section class="wrap collection" id="other-projects"><h2>Other projects</h2><ul>
 
@@ -494,9 +504,35 @@
 <li><div><h3><a href="projects/reviews/">Drug Review Analysis</a></h3><p>Python · NLP · Machine learning</p></div><a class="source" href="https://github.com/sanjanakm31/Drug-review-Analysis-NLP" aria-label="View code for Drug Review Analysis">View code ↗</a></li>
 <li><div><h3><a href="projects/gallery/">Online Art Gallery</a></h3><p>PHP · MySQL · Bootstrap</p></div><a class="source" href="https://github.com/sanjanakm31/Online-Art-Gallery" aria-label="View code for Online Art Gallery">View code ↗</a></li>
 <li><div><h3><a href="projects/restaurant/">Restaurant Website</a></h3><p>PHP · MySQL · JavaScript · Ajax</p></div><a class="source" href="https://github.com/sanjanakm31/restaurant-website" aria-label="View code for Restaurant Website">View code ↗</a></li></ul></section>
-    <section class="wrap skills" id="skills">
-      <div><p class="section-kicker">Tools &amp; technologies</p><h2>Technical skills.</h2></div>
-      <div class="skill-groups"><div class="skill-box"><h3>Languages &amp; web</h3><p>Python, C#, SQL, TypeScript, JavaScript and PHP. Web applications with React, HTML and CSS.</p></div><div class="skill-box"><h3>Backend &amp; offline systems</h3><p>ASP.NET Core, FastAPI and Django REST Framework. REST APIs, PostgreSQL transactions, IndexedDB outboxes and service workers.</p></div><div class="skill-box"><h3>Data engineering</h3><p>PostgreSQL, SQLite, MySQL, DuckDB, dbt and Parquet. CSV validation, data provenance, sales reconciliation and time-series evaluation.</p></div><div class="skill-box"><h3>Search &amp; evaluation</h3><p>TF-IDF and truncated SVD with scikit-learn. Local LLM integration with Ollama, date-aware retrieval-augmented generation, citation validation and release-gate evaluation.</p></div><div class="skill-box"><h3>Systems &amp; security</h3><p>Windows endpoint telemetry with ETW and WMI. Modbus TCP, HMAC-SHA256 and AES-GCM in a simulated control network. Linux and ROS for robot navigation.</p></div><div class="skill-box"><h3>Testing &amp; delivery</h3><p>unittest, pytest, Playwright and k6. Git, GitHub Actions, Docker Compose and DbUp migrations. Application hosting on Render with PostgreSQL on Neon.</p></div></div></section>
+    <section class="wrap skills" id="skills" aria-labelledby="skills-title">
+      <div><h2 id="skills-title">Technical skills.</h2></div>
+      <div class="skill-groups">
+        <div class="skill-box">
+          <h3>Languages &amp; frontend</h3>
+          <p>Python, C#, SQL, TypeScript, JavaScript, and PHP. React, HTML, CSS, and Bootstrap for web interfaces.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Backend, APIs &amp; offline web</h3>
+          <p>FastAPI, ASP.NET Core, and Django REST Framework. REST APIs and SQLAlchemy, service workers and IndexedDB for offline workflows, and MapLibre for mapping.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Databases &amp; data engineering</h3>
+          <p>PostgreSQL, PostGIS, SQLite, MySQL, DuckDB, dbt, and Parquet. CSV ingestion and validation, data provenance, deduplication, and reconciliation.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Machine learning, search &amp; evaluation</h3>
+          <p>scikit-learn, time-series forecasting, baseline evaluation, TF-IDF, and truncated SVD. Ollama, retrieval-augmented generation, and citation validation.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Security &amp; systems</h3>
+          <p>Windows endpoint telemetry with ETW and WMI, identity-event correlation, role-based access, and evidence integrity. Modbus TCP, HMAC-SHA256, and AES-GCM in a simulated control network. Linux and ROS.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Testing &amp; deployment</h3>
+          <p>pytest, unittest, Playwright, and k6. Git, GitHub Actions, Docker, Docker Compose, Alembic, DbUp, Render, and Neon PostgreSQL.</p>
+        </div>
+      </div>
+    </section>
 <section class="contact" id="contact"><div class="wrap contact-inner"><div><p class="section-kicker" style="color:#dce0ff">Say hello</p><h2>Let’s <em>connect.</em></h2><p>I’m open to software engineering internships in backend and full-stack development, data engineering, and security engineering. You can reach me on LinkedIn.</p></div><div class="contact-links"><a class="contact-link" href="https://www.linkedin.com/in/sanjanakm31/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="contact-link secondary" href="https://github.com/sanjanakm31" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></section>
   </main>
   <footer class="wrap footer"><span>© <span id="year">2026</span> Sanjana K M</span><a href="#top">Back to top ↑</a></footer>
